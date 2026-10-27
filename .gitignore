@@ -137,3 +137,8 @@ dmypy.json
 
 # DS_Stores
 *.DS_Store
+
+#Custom gitignore
+*.csv
+*.png
+*.pt

@@ -1,3 +1,7 @@
 git+https://github.com/moment-timeseries-foundation-model/moment.git
 numpy
-pytorch
+torch
+scikit-learn
+matplotlib
+pandas
+umap-learn
