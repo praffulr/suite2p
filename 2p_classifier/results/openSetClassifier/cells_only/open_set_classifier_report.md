@@ -64,8 +64,11 @@ Each mouse is predicted by a model that never saw it.
 | | All mice | 5882 | 5950 | 5952 | 5954 | 6878 |
 |---|---|---|---|---|---|---|
 | AUROC | 0.81 | 0.69 | 1.00 | 0.92 | 0.97 | 0.84 |
+| Accuracy (threshold 0.5) | 0.77 | 0.76 | 0.86 | 0.88 | 0.70 | 0.68 |
 | Balanced accuracy | 0.75 | 0.75 | 0.83 | 0.81 | 0.77 | 0.71 |
 | Accuracy when committed (PV or SST call) | 0.86 | 0.75 | 1.00 | 0.92 | 1.00 | 0.76 |
+
+*Accuracy*: fraction of labeled cells whose forced PV/SST call (P(SST) > 0.5) is correct. *Balanced accuracy*: mean of PV recall and SST recall, so the larger SST class doesn't dominate. Both ignore the Unsure/Other decisions; those are covered by *committed* and *accuracy when committed*.
 
 Overall:
 - **Calibration error (ECE):** 0.07

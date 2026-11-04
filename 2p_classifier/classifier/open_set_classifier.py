@@ -86,8 +86,29 @@ class CellData:
         return self.cells["cell_type"].map({"PV": 0, "SST": 1}).fillna(-1).astype(int).values
 
 
-def build_cell_data(per_run: pd.DataFrame) -> CellData:
-    cols = _model_cols(_feature_cols(per_run), "all")
+# Reduced set: one copy of each piece of information. Coupling, sparsity and event statistics
+# from spks; signal quality and kinetics from Fc. F (= Fc + neuropil) and duplicate
+# coupling / pairwise-correlation copies are dropped.
+REDUCED_FEATURES = [
+    "spks__pop_coupling", "spks__skewness", "spks__event_rate_hz", "spks__lag1_autocorr",
+    "Fc__snr", "Fc__dff_std", "Fc__corr_with_Fneu", "Fc__lag1_autocorr",
+]
+# Iteration 3: reduced8 minus Fc__snr and Fc__lag1_autocorr, which correlate 0.85-0.94 with
+# spks__event_rate_hz (same activity-density axis).
+REDUCED6_FEATURES = [
+    "spks__pop_coupling", "spks__skewness", "spks__event_rate_hz", "spks__lag1_autocorr",
+    "Fc__dff_std", "Fc__corr_with_Fneu",
+]
+FEATURE_SETS = ("full", "reduced8", "reduced6")
+
+
+def build_cell_data(per_run: pd.DataFrame, feature_set: str = "full") -> CellData:
+    if feature_set == "reduced8":
+        cols = list(REDUCED_FEATURES)
+    elif feature_set == "reduced6":
+        cols = list(REDUCED6_FEATURES)
+    else:
+        cols = _model_cols(_feature_cols(per_run), "all")
     cols = [c for c in cols if per_run[c].std() > 1e-9]          # drops constant features (frac_negative)
     runs = scale_within_mouse(per_run, cols)
     cells = runs.groupby(KEY + ["cell_type", "suite2p_prob"], as_index=False)[cols].median()
@@ -179,6 +200,8 @@ class OpenSetClassifier:
             n = len(s)
             rank = int(np.ceil((n + 1) * (1 - self.alpha)))
             self.q[k] = s[min(rank, n) - 1] if rank <= n else 1.0
+        # Calibration nonconformity scores per class, kept for conformal p-values at prediction time
+        self.cal_nonconformity = {k: 1 - p_true[y == k] for k in (0, 1)}
 
         self.novelty_threshold = float(np.quantile(oof_nov, self.novelty_quantile))
 
@@ -224,6 +247,18 @@ class OpenSetClassifier:
              out["conformal_set"] == "{PV,SST}"],
             ["Other", "PV", "SST", "Unsure"], default="Other")
         out["confidence"] = np.maximum(out["p_pv"], out["p_sst"])
+
+        # Class-conditional conformal p-values: how typical the cell is of each class, judged against that
+        # class's own calibration cells. Conformal confidence = 1 - p-value of the less plausible class
+        # (how firmly the other type is ruled out); credibility = p-value of the more plausible class.
+        for k, name in ((0, "PV"), (1, "SST")):
+            nc = 1 - out["p_pv" if k == 0 else "p_sst"].values
+            cal = self.cal_nonconformity[k]
+            out[f"pvalue_{name}"] = ((cal[None, :] >= nc[:, None]).sum(1) + 1) / (len(cal) + 1)
+        p_hi = np.maximum(out["pvalue_PV"], out["pvalue_SST"])
+        p_lo = np.minimum(out["pvalue_PV"], out["pvalue_SST"])
+        out["conformal_confidence"] = 1 - p_lo
+        out["credibility"] = p_hi
         return out
 
 
@@ -263,6 +298,7 @@ def evaluate(pred: pd.DataFrame) -> Dict[str, float]:
     return {
         "n_cells": len(y), "n_pv": int((y == 0).sum()), "n_sst": int((y == 1).sum()),
         "auroc": _safe_auc(y, p),
+        "accuracy": correct.mean(),
         "balanced_acc": 0.5 * (correct[y == 0].mean() + correct[y == 1].mean()) if len(np.unique(y)) == 2 else np.nan,
         "brier": brier_score_loss(y, p) if len(np.unique(y)) == 2 else np.nan,
         "log_loss": log_loss(y, np.clip(p, 1e-6, 1 - 1e-6), labels=[0, 1]),
@@ -292,7 +328,8 @@ def reliability_table(pred: pd.DataFrame, n_bins: int = 5) -> pd.DataFrame:
 # Pipeline
 # ==============================================================================
 
-def run(base_dir: Path, out_dir: Path, alpha: float, novelty_quantile: float, n_boot: int, rois: str = "cells") -> None:
+def run(base_dir: Path, out_dir: Path, alpha: float, novelty_quantile: float, n_boot: int, rois: str = "cells",
+        feature_set: str = "full") -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     per_run = build_feature_table(base_dir, include_unlabeled=True)
     if rois == "cells":
@@ -302,7 +339,7 @@ def run(base_dir: Path, out_dir: Path, alpha: float, novelty_quantile: float, n_
         print("\nCell ROIs per mouse:")
         print(cell_rois.groupby(["mouse_id", "cell_source"]).size().rename("n_cells").to_string())
         per_run = per_run.merge(cell_rois[KEY], on=KEY)
-    data = build_cell_data(per_run)
+    data = build_cell_data(per_run, feature_set)
     mice = data.cells["mouse_id"].values
     print(f"\n{len(data.cells)} ROIs ({rois}), {int((data.y >= 0).sum())} labeled, {len(data.cols)} features")
 
@@ -345,11 +382,20 @@ def run(base_dir: Path, out_dir: Path, alpha: float, novelty_quantile: float, n_
         final_pred[final_pred["cell_type"] == "Unlabeled"],
     ], ignore_index=True)
     col_order = KEY + ["cell_type", "prediction", "p_pv", "p_sst", "p_sst_ci_low", "p_sst_ci_high", "confidence",
-                       "conformal_set", "run_agreement", "novelty", "novelty_threshold", "is_novel",
+                       "conformal_set", "pvalue_PV", "pvalue_SST", "conformal_confidence", "credibility",
+                       "run_agreement", "novelty", "novelty_threshold", "is_novel",
                        "p_sst_model_std", "suite2p_prob", "n_runs", "source"]
     cells_out = cells_out[col_order].sort_values(KEY)
 
     cells_out.to_csv(out_dir / "cell_predictions.csv", index=False)
+
+    # Model trained on all mice, applied to every cell (labeled cells are in-sample: optimistic)
+    final_pred[col_order].sort_values(KEY).to_csv(out_dir / "final_model_predictions.csv", index=False)
+    final_lab = final_pred[final_pred["cell_type"].isin(CLASSES)]
+    final_summary = pd.DataFrame([{"scope": "all_mice", **evaluate(final_lab)}] +
+                                 [{"scope": m, **evaluate(g)} for m, g in final_lab.groupby("mouse_id")])
+    final_summary.to_csv(out_dir / "metrics_summary_final_model.csv", index=False)
+    reliability_table(final_lab).to_csv(out_dir / "reliability_final_model.csv", index=False)
     lomo.to_csv(out_dir / "lomo_predictions_all_rois.csv", index=False)
     summary.to_csv(out_dir / "metrics_summary.csv", index=False)
     reliability.to_csv(out_dir / "reliability.csv", index=False)
@@ -382,9 +428,13 @@ def main() -> None:
     parser.add_argument("--n-boot", type=int, default=500, help="Run bootstrap resamples per cell")
     parser.add_argument("--rois", choices=["cells", "all"], default="cells",
                         help="'cells': curated cells (backup/iscell_all) + labeled units; 'all': every ROI")
+    parser.add_argument("--feature-set", choices=FEATURE_SETS, default="full",
+                        help="'full': all 21 features; 'reduced8': 8 non-redundant features; 'reduced6': reduced8 minus Fc snr / lag1")
     args = parser.parse_args()
     out_dir = Path(args.out_dir) / ("cells_only" if args.rois == "cells" else "all_rois")
-    run(Path(args.base_dir), out_dir, args.alpha, args.novelty_quantile, args.n_boot, args.rois)
+    if args.feature_set != "full":
+        out_dir = out_dir.with_name(f"{out_dir.name}_{args.feature_set}")
+    run(Path(args.base_dir), out_dir, args.alpha, args.novelty_quantile, args.n_boot, args.rois, args.feature_set)
 
 
 if __name__ == "__main__":
