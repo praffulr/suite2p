@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="640" viewBox="0 0 1700 640"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#82b366"/></marker></defs><rect width="1700" height="640" fill="#ffffff"/>
+<text x="20" y="32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#222"><tspan font-weight="bold">Experiment 1 (Sep–Oct 2026): MOMENT embeddings and ArcFace metric learning on spks</tspan><tspan font-size="14.5">  · archived in OLD_DONTUSE/ · no leave-one-mouse-out score</tspan></text>
+<rect x="15" y="58" width="1670" height="200" rx="8" fill="none" stroke="#999" stroke-dasharray="6 4"/>
+<text x="23" y="74" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#666" font-weight="normal">A · MOMENT foundation model, frozen (no training) → unsupervised clustering</text>
+<rect x="25" y="95" width="175" height="120" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="112.5" y="135.79999999999998" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">One baseline run</text>
+<text x="112.5" y="151.39999999999998" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">of one ROI</text>
+<text x="112.5" y="167.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#777" font-weight="normal">spks only</text>
+<text x="112.5" y="182.6" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#777" font-weight="normal">286–2,357 frames</text>
+<rect x="220" y="95" width="185" height="120" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+<text x="312.5" y="135.79999999999998" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">Linear interpolation</text>
+<text x="312.5" y="151.39999999999998" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">to 512 steps</text>
+<text x="312.5" y="167.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#777" font-weight="normal">time axis rescaled</text>
+<text x="312.5" y="182.6" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#777" font-weight="normal">per run</text>
+<rect x="425" y="95" width="250" height="120" rx="8" fill="#eeeeee" stroke="#888888" stroke-width="1.2"/>
+<text x="550.0" y="129.125" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">MOMENT-1-large (frozen)</text>
+<text x="550.0" y="144.075" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">T5-large transformer encoder</text>
+<text x="550.0" y="159.025" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">512 steps → 64 patches of 8</text>
+<text x="550.0" y="173.975" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">d = 1,024; pretrained on</text>
+<text x="550.0" y="188.925" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">public time-series collections</text>
+<rect x="695" y="95" width="185" height="120" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="787.5" y="143.6" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">Mean over patches</text>
+<text x="787.5" y="159.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">→ run embedding</text>
+<text x="787.5" y="174.8" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#777" font-weight="normal">1,024-d</text>
+<rect x="900" y="95" width="200" height="120" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="1000.0" y="135.79999999999998" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">Unit embedding</text>
+<text x="1000.0" y="151.39999999999998" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">(optional)</text>
+<text x="1000.0" y="167.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#777" font-weight="normal">mean over the unit's</text>
+<text x="1000.0" y="182.6" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#777" font-weight="normal">runs</text>
+<rect x="1120" y="95" width="205" height="120" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="1222.5" y="136.6" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">UMAP (cosine) +</text>
+<text x="1222.5" y="151.54999999999998" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">k-means, k = 2</text>
+<text x="1222.5" y="166.5" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">also GMM, HDBSCAN,</text>
+<text x="1222.5" y="181.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">agglomerative</text>
+<rect x="1345" y="95" width="330" height="120" rx="8" fill="#f8cecc" stroke="#b85450" stroke-width="1.2"/>
+<text x="1510.0" y="143.6" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">Compare clusters with labels</text>
+<text x="1510.0" y="159.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">PV / SST share per cluster</text>
+<text x="1510.0" y="174.8" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#777" font-weight="normal">Fisher's exact test</text>
+<path d="M200,155.0 L220,155.0" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M405,155.0 L425,155.0" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M675,155.0 L695,155.0" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M880,155.0 L900,155.0" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M1100,155.0 L1120,155.0" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M1325,155.0 L1345,155.0" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="15" y="285" width="1670" height="225" rx="8" fill="none" stroke="#999" stroke-dasharray="6 4"/>
+<text x="23" y="301" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#666" font-weight="normal">B · 1D ResNet trained with an ArcFace loss (supervised metric learning, PV vs SST)</text>
+<rect x="25" y="325" width="150" height="120" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="100.0" y="359.125" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Window of spks</text>
+<text x="100.0" y="374.075" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">1 × 512 frames</text>
+<text x="100.0" y="389.025" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">33 s, 1 channel</text>
+<text x="100.0" y="403.975" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">random crop (train)</text>
+<text x="100.0" y="418.925" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">centre crop (eval)</text>
+<rect x="190" y="325" width="135" height="120" rx="8" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+<text x="257.5" y="366.59999999999997" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Stem</text>
+<text x="257.5" y="381.54999999999995" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">conv k = 7</text>
+<text x="257.5" y="396.49999999999994" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">1 → 64</text>
+<text x="257.5" y="411.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">BN + GELU</text>
+<rect x="340" y="325" width="135" height="120" rx="8" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+<text x="407.5" y="366.59999999999997" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Stage 1</text>
+<text x="407.5" y="381.54999999999995" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">2 residual blocks</text>
+<text x="407.5" y="396.49999999999994" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">64 ch, k = 5</text>
+<text x="407.5" y="411.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">stride 1</text>
+<rect x="490" y="325" width="140" height="120" rx="8" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+<text x="560.0" y="366.59999999999997" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Stage 2</text>
+<text x="560.0" y="381.54999999999995" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">2 residual blocks</text>
+<text x="560.0" y="396.49999999999994" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">128 ch</text>
+<text x="560.0" y="411.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">stride 2</text>
+<rect x="645" y="325" width="150" height="120" rx="8" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+<text x="720.0" y="366.59999999999997" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Stage 3</text>
+<text x="720.0" y="381.54999999999995" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">2 residual blocks</text>
+<text x="720.0" y="396.49999999999994" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">256 ch</text>
+<text x="720.0" y="411.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">stride 2, dilation 2</text>
+<rect x="810" y="325" width="150" height="120" rx="8" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+<text x="885.0" y="366.59999999999997" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Stage 4</text>
+<text x="885.0" y="381.54999999999995" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">2 residual blocks</text>
+<text x="885.0" y="396.49999999999994" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">512 ch</text>
+<text x="885.0" y="411.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">stride 2, dilation 2</text>
+<rect x="975" y="325" width="150" height="120" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="1050.0" y="366.59999999999997" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Global average</text>
+<text x="1050.0" y="381.54999999999995" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">+ max pooling</text>
+<text x="1050.0" y="396.49999999999994" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">concatenated</text>
+<text x="1050.0" y="411.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">→ 1,024</text>
+<rect x="1140" y="325" width="165" height="120" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="1222.5" y="366.59999999999997" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Embedding</text>
+<text x="1222.5" y="381.54999999999995" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">dropout, linear</text>
+<text x="1222.5" y="396.49999999999994" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">1,024 → 128, BN</text>
+<text x="1222.5" y="411.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">128-d</text>
+<rect x="1320" y="325" width="190" height="120" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="1415.0" y="359.125" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">ArcFace head</text>
+<text x="1415.0" y="374.075" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">L2-normalize, cosine to</text>
+<text x="1415.0" y="389.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">2 class prototypes</text>
+<text x="1415.0" y="403.975" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">scale s = 30, margin m = 0.35 rad</text>
+<text x="1415.0" y="418.925" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">(≈ 20°) on the true class</text>
+<rect x="1525" y="325" width="150" height="120" rx="8" fill="#f8cecc" stroke="#b85450" stroke-width="1.2"/>
+<text x="1600.0" y="366.59999999999997" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Cross-entropy</text>
+<text x="1600.0" y="381.54999999999995" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">PV vs SST</text>
+<text x="1600.0" y="396.49999999999994" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">early stopping on</text>
+<text x="1600.0" y="411.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">validation loss</text>
+<path d="M175,385.0 L190,385.0" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M325,385.0 L340,385.0" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M475,385.0 L490,385.0" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M630,385.0 L645,385.0" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M795,385.0 L810,385.0" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M960,385.0 L975,385.0" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M1125,385.0 L1140,385.0" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M1305,385.0 L1320,385.0" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M1510,385.0 L1525,385.0" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<text x="25" y="478" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#555" font-weight="normal">Encoder 6,416,448 parameters. Trained on 4 mice (5882, 5950, 5952, 5954); 6878 excluded from training and used as the held-out test mouse. Unit embedding = mean over the unit's windows, plotted against the 2 prototypes.</text>
+<rect x="15" y="530" width="1670" height="100" rx="10" fill="#fafafa" stroke="#bbbbbb"/>
+<text x="29" y="554" font-family="Helvetica, Arial, sans-serif" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold">How the later experiments differ</text>
+<text x="30" y="575" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#333" font-weight="normal">Inputs: spks only here; from exp2 on, 4 aligned channels (spks, dff, pop, neu), with the population channel turning out to be the strongest signal.</text>
+<text x="30" y="592" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#333" font-weight="normal">Time scale: MOMENT stretched every run to 512 steps; later models keep the 15.5 Hz frame rate. Evaluation: from iteration 1 on, every model is scored by leave-one-mouse-out.</text></svg>

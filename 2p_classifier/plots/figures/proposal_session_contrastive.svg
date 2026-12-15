@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="900" viewBox="0 0 1700 900"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#82b366"/></marker></defs><rect width="1700" height="900" fill="#ffffff"/>
+<text x="20" y="32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#222"><tspan font-weight="bold">Proposed: self-supervised session embeddings from the same unit across days</tspan><tspan font-size="14.5">  · plan, not run · encoder = exp5 SessionEncoder with 2 input channels</tspan></text>
+<rect x="15" y="58" width="1670" height="330" rx="8" fill="none" stroke="#999" stroke-dasharray="6 4"/>
+<text x="23" y="74" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#666" font-weight="normal">Pretraining (no labels; all curated cells of the 5 training mice, 3 baseline days each)</text>
+<rect x="25" y="95" width="190" height="110" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="120.0" y="124.125" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Unit u, day a</text>
+<text x="120.0" y="139.075" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">2 × T</text>
+<text x="120.0" y="154.025" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">spks + pop</text>
+<text x="120.0" y="168.975" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">(or spks + neu)</text>
+<text x="120.0" y="183.925" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">whole day, 12k–47k frames</text>
+<rect x="25" y="235" width="190" height="110" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="120.0" y="264.125" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Unit u, day b</text>
+<text x="120.0" y="279.075" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">2 × T</text>
+<text x="120.0" y="294.025" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">spks + pop</text>
+<text x="120.0" y="308.975" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">(or spks + neu)</text>
+<text x="120.0" y="323.925" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">whole day, 12k–47k frames</text>
+<rect x="245" y="82" width="830" height="278" rx="8" fill="none" stroke="#999" stroke-dasharray="6 4"/>
+<text x="253" y="98" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#666" font-weight="normal">Shared encoder (same weights for every session): exp5 SessionEncoder, d = 32</text>
+<rect x="265" y="120" width="170" height="90" rx="8" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+<text x="350.0" y="146.6" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Inception stem</text>
+<text x="350.0" y="161.54999999999998" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">3 modules + shortcut</text>
+<text x="350.0" y="176.5" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">2 → 128 channels</text>
+<text x="350.0" y="191.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">full frame rate</text>
+<rect x="455" y="120" width="170" height="90" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+<text x="540.0" y="146.6" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">×16 downsampling</text>
+<text x="540.0" y="161.54999999999998" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">2 strided convs</text>
+<text x="540.0" y="176.5" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">→ L × d tokens</text>
+<text x="540.0" y="191.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">1 token / 1.03 s</text>
+<rect x="645" y="108" width="210" height="114" rx="8" fill="#b1ddf0" stroke="#10739e" stroke-width="1.2"/>
+<text x="750.0" y="139.125" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Context (one of)</text>
+<text x="750.0" y="154.075" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">none (mean pooling)</text>
+<text x="750.0" y="169.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">transformer, 2 layers</text>
+<text x="750.0" y="183.975" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">BiGRU / LSTM, 1–2 layers</text>
+<text x="750.0" y="198.925" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">see the recurrent inset</text>
+<rect x="875" y="120" width="180" height="90" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="965.0" y="154.07500000000002" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Attention pooling</text>
+<text x="965.0" y="169.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">→ session embedding</text>
+<text x="965.0" y="183.97500000000002" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">z (d = 32)</text>
+<path d="M435,165 L455,165" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M625,165 L645,165" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M855,165 L875,165" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<text x="660" y="262" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#555" font-weight="normal">The same encoder embeds day a and day b of unit u, and the other units in the batch.</text>
+<text x="660" y="280" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#555" font-weight="normal">Per-session GroupNorm: no statistic is shared across sessions.</text>
+<path d="M215,150 L265,150" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M215,290 L240,290 L240,190" fill="none" stroke="#333" stroke-width="1.3"/>
+<path d="M240,190 L265,190" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="1105" y="120" width="170" height="90" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="1190.0" y="154.07500000000002" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Projection head</text>
+<text x="1190.0" y="169.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">MLP d → d → 64</text>
+<text x="1190.0" y="183.97500000000002" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">used only for the loss</text>
+<path d="M1055,165 L1105,165" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="1305" y="95" width="365" height="160" rx="8" fill="#f8cecc" stroke="#b85450" stroke-width="1.2"/>
+<text x="1487.5" y="141.65" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">InfoNCE (contrastive) loss</text>
+<text x="1487.5" y="156.6" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">positive: the same unit on another day</text>
+<text x="1487.5" y="171.55" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">negatives: other units of the same mouse</text>
+<text x="1487.5" y="186.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">and the same day (hard negatives)</text>
+<text x="1487.5" y="201.45000000000002" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">cosine similarity, temperature τ</text>
+<text x="1487.5" y="216.4" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">batch: e.g. 16 units × 2 days of one mouse</text>
+<path d="M1275,165 L1305,165" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="1105" y="270" width="565" height="108" rx="10" fill="#fafafa" stroke="#bbbbbb"/>
+<text x="1119" y="294" font-family="Helvetica, Arial, sans-serif" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold">Why negatives from the same mouse and day</text>
+<text x="1120" y="312" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">pop is identical for every unit of a field of view on a day, so it cannot identify a unit:</text>
+<text x="1120" y="329" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">the encoder has to use how the unit's spks relate to pop (the coupling signal).</text>
+<text x="1120" y="346" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">Same-mouse negatives remove the mouse shortcut that broke the exp2 Siamese network.</text>
+<rect x="15" y="410" width="1670" height="175" rx="8" fill="none" stroke="#999" stroke-dasharray="6 4"/>
+<text x="23" y="426" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#666" font-weight="normal">Downstream, encoder frozen (pretrained without labels)</text>
+<rect x="25" y="450" width="210" height="110" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="130.0" y="486.59999999999997" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Session embeddings</text>
+<text x="130.0" y="501.54999999999995" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">every curated cell × 3 days</text>
+<text x="130.0" y="516.5" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">(≈ 612 cells: 179</text>
+<text x="130.0" y="531.4499999999999" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">labeled + 433 unlabeled)</text>
+<rect x="275" y="450" width="320" height="110" rx="8" fill="#f8cecc" stroke="#b85450" stroke-width="1.2"/>
+<text x="435.0" y="486.59999999999997" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">PV vs SST linear probe</text>
+<text x="435.0" y="501.54999999999995" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">logistic regression on z</text>
+<text x="435.0" y="516.5" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">leave one mouse out</text>
+<text x="435.0" y="531.4499999999999" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">vs exp5 supervised 0.897</text>
+<rect x="620" y="450" width="320" height="110" rx="8" fill="#f8cecc" stroke="#b85450" stroke-width="1.2"/>
+<text x="780.0" y="486.59999999999997" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Clustering, open number</text>
+<text x="780.0" y="501.54999999999995" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">GMM / HDBSCAN</text>
+<text x="780.0" y="516.5" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">categories not known</text>
+<text x="780.0" y="531.4499999999999" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">in advance</text>
+<rect x="965" y="450" width="320" height="110" rx="8" fill="#f8cecc" stroke="#b85450" stroke-width="1.2"/>
+<text x="1125.0" y="494.075" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Cross-day re-identification</text>
+<text x="1125.0" y="509.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">nearest neighbour across days</text>
+<text x="1125.0" y="523.975" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">exp5 supervised: 4–16%</text>
+<rect x="1310" y="450" width="320" height="110" rx="8" fill="#f8cecc" stroke="#b85450" stroke-width="1.2"/>
+<text x="1470.0" y="494.075" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">SOM-Cre transfer</text>
+<text x="1470.0" y="509.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">share of the 121 SST cells</text>
+<text x="1470.0" y="523.975" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">called SST by the probe</text>
+<path d="M235,505 L255,505" fill="none" stroke="#333" stroke-width="1.3"/>
+<path d="M255,470 L255,540" fill="none" stroke="#333" stroke-width="1.3"/>
+<path d="M255,505 L275,505" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M255,430 L255,470" fill="none" stroke="#333" stroke-width="1.3"/>
+<path d="M255,430 L1470,430" fill="none" stroke="#333" stroke-width="1.3"/>
+<path d="M780,430 L780,450" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M1125,430 L1125,450" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M1470,430 L1470,450" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="15" y="605" width="830" height="285" rx="10" fill="#fafafa" stroke="#bbbbbb"/>
+<text x="29" y="629" font-family="Helvetica, Arial, sans-serif" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold">Recurrent context option: bidirectional GRU / LSTM over the tokens</text>
+<rect x="60" y="645" width="90" height="34" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="105.0" y="666.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">h₁</text>
+<rect x="60" y="705" width="90" height="34" rx="8" fill="#b1ddf0" stroke="#10739e" stroke-width="1.2"/>
+<text x="105.0" y="726.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">→ GRU</text>
+<rect x="60" y="755" width="90" height="34" rx="8" fill="#b1ddf0" stroke="#10739e" stroke-width="1.2"/>
+<text x="105.0" y="776.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">← GRU</text>
+<rect x="60" y="815" width="90" height="34" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="105.0" y="836.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">concat</text>
+<path d="M105,679 L105,705" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M105,739 L105,755" fill="none" stroke="#333" stroke-width="1.3"/>
+<path d="M105,789 L105,815" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="210" y="645" width="90" height="34" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="255.0" y="666.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">h₂</text>
+<rect x="210" y="705" width="90" height="34" rx="8" fill="#b1ddf0" stroke="#10739e" stroke-width="1.2"/>
+<text x="255.0" y="726.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">→ GRU</text>
+<rect x="210" y="755" width="90" height="34" rx="8" fill="#b1ddf0" stroke="#10739e" stroke-width="1.2"/>
+<text x="255.0" y="776.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">← GRU</text>
+<rect x="210" y="815" width="90" height="34" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="255.0" y="836.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">concat</text>
+<path d="M255,679 L255,705" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M255,739 L255,755" fill="none" stroke="#333" stroke-width="1.3"/>
+<path d="M255,789 L255,815" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="360" y="645" width="90" height="34" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="405.0" y="666.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">h₃</text>
+<rect x="360" y="705" width="90" height="34" rx="8" fill="#b1ddf0" stroke="#10739e" stroke-width="1.2"/>
+<text x="405.0" y="726.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">→ GRU</text>
+<rect x="360" y="755" width="90" height="34" rx="8" fill="#b1ddf0" stroke="#10739e" stroke-width="1.2"/>
+<text x="405.0" y="776.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">← GRU</text>
+<rect x="360" y="815" width="90" height="34" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="405.0" y="836.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">concat</text>
+<path d="M405,679 L405,705" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M405,739 L405,755" fill="none" stroke="#333" stroke-width="1.3"/>
+<path d="M405,789 L405,815" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="510" y="645" width="90" height="34" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="555.0" y="666.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">…</text>
+<rect x="510" y="705" width="90" height="34" rx="8" fill="#b1ddf0" stroke="#10739e" stroke-width="1.2"/>
+<text x="555.0" y="726.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">→ GRU</text>
+<rect x="510" y="755" width="90" height="34" rx="8" fill="#b1ddf0" stroke="#10739e" stroke-width="1.2"/>
+<text x="555.0" y="776.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">← GRU</text>
+<rect x="510" y="815" width="90" height="34" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="555.0" y="836.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">concat</text>
+<path d="M555,679 L555,705" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M555,739 L555,755" fill="none" stroke="#333" stroke-width="1.3"/>
+<path d="M555,789 L555,815" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="660" y="645" width="90" height="34" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="705.0" y="666.2" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">h_L</text>
+<rect x="660" y="705" width="90" height="34" rx="8" fill="#b1ddf0" stroke="#10739e" stroke-width="1.2"/>
+<text x="705.0" y="726.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">→ GRU</text>
+<rect x="660" y="755" width="90" height="34" rx="8" fill="#b1ddf0" stroke="#10739e" stroke-width="1.2"/>
+<text x="705.0" y="776.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">← GRU</text>
+<rect x="660" y="815" width="90" height="34" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="705.0" y="836.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">concat</text>
+<path d="M705,679 L705,705" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M705,739 L705,755" fill="none" stroke="#333" stroke-width="1.3"/>
+<path d="M705,789 L705,815" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M150,722 L210,722" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M210,772 L150,772" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M300,722 L360,722" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M360,772 L300,772" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M450,722 L510,722" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M510,772 L450,772" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M600,722 L660,722" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M660,772 L600,772" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<text x="30" y="875" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#555" font-weight="normal">Forward and backward hidden states (d/2 each) are concatenated per token, then attention-pooled as before. Runs over L = 759–2,947 tokens, not 47k frames.</text>
+<rect x="860" y="605" width="825" height="285" rx="10" fill="#fafafa" stroke="#bbbbbb"/>
+<text x="874" y="629" font-family="Helvetica, Arial, sans-serif" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold">Notes</text>
+<text x="875" y="650" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#333" font-weight="normal">• Recurrent nets step through time one position at a time: on 47k raw frames this is slow and gradients</text>
+<text x="875" y="669" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#333" font-weight="normal">  vanish; on ~1 token per second (the downsampled stem output) it is practical, as in CNN + LSTM</text>
+<text x="875" y="688" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#333" font-weight="normal">  hybrids for time-series classification (LSTM-FCN, DeepConvLSTM).</text>
+<text x="875" y="707" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#333" font-weight="normal">• Expected effect on PV / SST: small. In exp5 the transformer, dilated convolutions and plain mean pooling</text>
+<text x="875" y="726" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#333" font-weight="normal">  all reached ≈ 0.89 per session; the recurrent option is a fourth context layer, mainly of interest for</text>
+<text x="875" y="745" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#333" font-weight="normal">  the unsupervised embedding.</text>
+<text x="875" y="764" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#333" font-weight="normal">• spks + neu instead of spks + pop: neu is the cell's own neighbourhood, so across days it may identify</text>
+<text x="875" y="783" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#333" font-weight="normal">  the unit by its location (a shortcut for this objective); neu and pop correlate r ≈ 0.67 at 1 s.</text>
+<text x="875" y="802" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#333" font-weight="normal">• Evaluate before trusting: probe AUROC, cluster agreement with PV / SST, and how much of the embedding</text>
+<text x="875" y="821" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#333" font-weight="normal">  still encodes the mouse (decode the mouse from z; exp3 supervised: 0.76 balanced accuracy).</text></svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="560" viewBox="0 0 1700 560"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#82b366"/></marker></defs><rect width="1700" height="560" fill="#ffffff"/>
+<text x="20" y="32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#222"><tspan font-weight="bold">Experiment 6: bidirectional-LSTM session encoder (d = 32)</tspan><tspan font-size="14.5">  · 20,082 parameters · same data, training and scoring as exp5 · CPU</tspan></text>
+<rect x="15" y="58" width="905" height="190" rx="8" fill="none" stroke="#999" stroke-dasharray="6 4"/>
+<text x="23" y="74" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#666" font-weight="normal">Light convolutional front end (replaces exp5's 128-channel Inception stem, which is too slow on a CPU)</text>
+<rect x="25" y="100" width="170" height="120" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="110.0" y="134.125" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">One recording day</text>
+<text x="110.0" y="149.075" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">4 × T</text>
+<text x="110.0" y="164.025" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">spks · dff · neu</text>
+<text x="110.0" y="178.975" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">+ run-start marker</text>
+<text x="110.0" y="193.925" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">T = 12,150–47,153</text>
+<rect x="215" y="100" width="210" height="120" rx="8" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+<text x="320.0" y="141.6" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Conv1d, k = 9 (0.6 s)</text>
+<text x="320.0" y="156.54999999999998" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">4 → 16, full frame rate</text>
+<text x="320.0" y="171.5" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">GroupNorm + ReLU</text>
+<text x="320.0" y="186.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">624 params</text>
+<rect x="445" y="100" width="210" height="120" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+<text x="550.0" y="141.6" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Conv1d, k = 8, stride 4</text>
+<text x="550.0" y="156.54999999999998" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">16 → 32</text>
+<text x="550.0" y="171.5" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">GroupNorm + ReLU</text>
+<text x="550.0" y="186.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">4,192 params · T → T/4</text>
+<rect x="675" y="100" width="230" height="120" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+<text x="790.0" y="141.6" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Conv1d, k = 8, stride 4</text>
+<text x="790.0" y="156.54999999999998" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">32 → 32</text>
+<text x="790.0" y="171.5" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">GroupNorm + ReLU</text>
+<text x="790.0" y="186.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">8,288 params · T/4 → T/16</text>
+<path d="M195,160.0 L215,160.0" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M425,160.0 L445,160.0" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M655,160.0 L675,160.0" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="945" y="100" width="220" height="120" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="1055.0" y="141.6" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Tokens: L × 32</text>
+<text x="1055.0" y="156.54999999999998" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">L = T/16 = 759–2,947</text>
+<text x="1055.0" y="171.5" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">1 token per 1.03 s</text>
+<text x="1055.0" y="186.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">each sees 44 frames (2.8 s)</text>
+<path d="M905,160.0 L945,160.0" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="1195" y="100" width="230" height="120" rx="8" fill="#b1ddf0" stroke="#10739e" stroke-width="1.2"/>
+<text x="1310.0" y="134.125" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Bidirectional LSTM</text>
+<text x="1310.0" y="149.075" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">1 layer, 16 units per direction</text>
+<text x="1310.0" y="164.025" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">forward + backward → 32</text>
+<text x="1310.0" y="178.975" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">packed: padding skipped</text>
+<text x="1310.0" y="193.925" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">6,400 params</text>
+<path d="M1165,160.0 L1195,160.0" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="1455" y="100" width="225" height="120" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="1567.5" y="141.6" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Attention pooling</text>
+<text x="1567.5" y="156.54999999999998" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">tanh score per token,</text>
+<text x="1567.5" y="171.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">softmax over the day</text>
+<text x="1567.5" y="186.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">545 params → 32-d</text>
+<path d="M1425,160.0 L1455,160.0" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="1455" y="290" width="225" height="80" rx="8" fill="#f8cecc" stroke="#b85450" stroke-width="1.2"/>
+<text x="1567.5" y="319.075" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Head</text>
+<text x="1567.5" y="334.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">dropout 0.2, linear 32 → 1</text>
+<text x="1567.5" y="348.97499999999997" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">day logit (&gt; 0 = SST)</text>
+<path d="M1567,220 L1567,290" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="15" y="280" width="1410" height="265" rx="10" fill="#fafafa" stroke="#bbbbbb"/>
+<text x="29" y="304" font-family="Helvetica, Arial, sans-serif" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold">How it differs from exp5, and why</text>
+<text x="30" y="322" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#333" font-weight="normal">• The front end is ~1% of exp5's stem: 3 convolutions (4 → 16 → 32 → 32) instead of 3 Inception modules with 128 channels at the full frame rate.</text>
+<text x="30" y="346" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#333" font-weight="normal">  Each token therefore sees 2.8 s of signal (exp5: 9.7 s), with far fewer filters. A gap to exp5 can come from the front end, not only from the LSTM.</text>
+<text x="30" y="370" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#333" font-weight="normal">• The LSTM is the context layer: it reads the day's tokens in order, forwards and backwards; attention pooling then weights the tokens as in exp5.</text>
+<text x="30" y="394" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#333" font-weight="normal">• Why tokens and not frames: an LSTM steps through time one position at a time. Over 47k frames that is slow and loses gradient;</text>
+<text x="30" y="418" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#333" font-weight="normal">  over ≤ 2,947 tokens it is practical (CNN + LSTM hybrids for time series: LSTM-FCN, DeepConvLSTM).</text>
+<text x="30" y="442" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#333" font-weight="normal">• Training, data and scoring are imported unchanged from exp5 phase 1: 600 steps × 16 sessions, balanced by type and mouse, AdamW, one-cycle lr 1e-3,</text>
+<text x="30" y="466" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#333" font-weight="normal">  last step evaluated, leave one mouse out. Compute: CPU only (local GPU unavailable); 5 folds as parallel processes, 3 threads each.</text>
+<text x="30" y="490" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#333" font-weight="normal">• Code: exp6_lstm_session/lstm_models.py, run_lstm.py. Diagram: plots/exp6_lstm.py.</text></svg>

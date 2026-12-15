@@ -1,0 +1,772 @@
+<title>2PClassifier_BartosLab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column (~880px) of figure blocks; each figure = caption, controls, chart, takeaway. */
+:root {
+  --bg: #f7f8fa; --surface: #ffffff; --fg: #15181d; --fg-2: #4b525c; --fg-3: #737b86;
+  --rule: #e2e5ea; --grid: #eceef2; --accent: #1c5cab; --accent-soft: #e3edfa;
+  --pv: #2a78d6; --sst: #eb6834; --day3: #1baf7a; --ctrl: #8a919b; --link: rgba(21,24,29,.16);
+  --paper: #ffffff; --good: #1d7a3e; --bad: #b3261e; --seq-lo: #e3edfa; --seq-hi: #0d366b; --on-hi: #ffffff; --on-lo: #15181d;
+  --f-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #101317; --surface: #171b20; --fg: #eef0f3; --fg-2: #b9c0c9; --fg-3: #8b939e;
+  --rule: #2a3038; --grid: #232830; --accent: #86b6ef; --accent-soft: #1c2a3d;
+  --pv: #3987e5; --sst: #d95926; --day3: #199e70; --ctrl: #7d8590; --link: rgba(238,240,243,.16);
+  --seq-lo: #1b2533; --seq-hi: #9ec5f4; --on-hi: #101317; --on-lo: #eef0f3; --good: #5cc38a; --bad: #f08a80; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #101317; --surface: #171b20; --fg: #eef0f3; --fg-2: #b9c0c9; --fg-3: #8b939e;
+  --rule: #2a3038; --grid: #232830; --accent: #86b6ef; --accent-soft: #1c2a3d;
+  --pv: #3987e5; --sst: #d95926; --day3: #199e70; --ctrl: #7d8590; --link: rgba(238,240,243,.16);
+  --seq-lo: #1b2533; --seq-hi: #9ec5f4; --on-hi: #101317; --on-lo: #eef0f3; --good: #5cc38a; --bad: #f08a80; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 40px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 44px; }
+h1, h2 { font-family: var(--f-display); font-weight: 600; text-wrap: balance; margin: 0; letter-spacing: -.005em; }
+h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.08; }
+h2 { font-size: 23px; line-height: 1.2; }
+p { margin: 0; max-width: 66ch; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-3); }
+.mono { font-family: var(--f-mono); font-size: .88em; }
+.muted { color: var(--fg-2); }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+header { display: flex; flex-direction: column; gap: 14px; }
+.lede { font-size: 17px; color: var(--fg-2); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--f-mono); font-size: 12px; padding: 3px 9px; border: 1px solid var(--rule); border-radius: 999px; color: var(--fg-2); background: var(--surface); }
+
+.verdict { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.verdict > div { background: var(--surface); padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.verdict .k { font-size: 13px; color: var(--fg-2); }
+.verdict .v { font-family: var(--f-mono); font-size: 26px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.verdict .s { font-size: 12.5px; color: var(--fg-3); }
+@media (max-width: 620px) { .verdict { grid-template-columns: 1fr; } }
+
+.fig { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; position: relative; }
+.figbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.figtitle { font-weight: 600; font-size: 15px; }
+.figsub { font-size: 13px; color: var(--fg-2); }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 7px; overflow: hidden; }
+.seg button { font: 500 13px var(--f-body); color: var(--fg-2); background: transparent; border: 0; padding: 5px 11px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--fg); }
+.seg button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.controls label { font-size: 13px; color: var(--fg-2); display: inline-flex; gap: 6px; align-items: center; }
+select { font: 13px var(--f-body); color: var(--fg); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--fg-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.sw.bar { border-radius: 2px; width: 14px; height: 4px; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: var(--f-body); fill: var(--fg-2); }
+svg .tick { font-family: var(--f-mono); font-size: 11px; fill: var(--fg-3); }
+.take { font-size: 14px; color: var(--fg-2); border-top: 1px solid var(--grid); padding-top: 12px; }
+.take b { color: var(--fg); font-weight: 600; }
+
+.tip { position: absolute; pointer-events: none; background: var(--fg); color: var(--bg); font-size: 12.5px; line-height: 1.4; padding: 7px 9px; border-radius: 6px; max-width: 240px; z-index: 5; font-variant-numeric: tabular-nums; }
+.tip .mono { font-size: 11.5px; opacity: .8; }
+
+.flow { display: grid; gap: 14px; }
+.lane { display: flex; flex-direction: column; gap: 8px; }
+.lane .lname { font-size: 13px; font-weight: 600; }
+.steps { display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; }
+.step { border: 1px solid var(--rule); border-radius: 7px; padding: 7px 10px; font-size: 13px; background: var(--bg); display: flex; flex-direction: column; min-width: 0; }
+.step small { font-family: var(--f-mono); font-size: 11px; color: var(--fg-3); }
+.arrow { align-self: center; color: var(--fg-3); font-size: 14px; }
+.step.key { border-color: var(--accent); }
+
+.tablewrap { overflow-x: auto; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 10px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-weight: 500; color: var(--fg-3); font-size: 12px; border-bottom: 1px solid var(--rule); }
+td.hm { font-family: var(--f-mono); font-size: 12.5px; border: 2px solid var(--surface); }
+.vname { display: flex; flex-direction: column; line-height: 1.25; }
+.vname small { font-family: var(--f-mono); font-size: 11px; color: var(--fg-3); }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 620px) { .two { grid-template-columns: 1fr; } }
+.two > div { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+
+.scatterbox { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 18px; align-items: start; }
+@media (max-width: 700px) { .scatterbox { grid-template-columns: 1fr; } }
+.stats { display: flex; flex-direction: column; gap: 12px; font-size: 13px; }
+.stat { display: flex; flex-direction: column; gap: 2px; }
+.stat .num { font-family: var(--f-mono); font-size: 20px; font-variant-numeric: tabular-nums; color: var(--fg); }
+.stat .lbl { color: var(--fg-2); }
+
+ol.find { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; max-width: 70ch; }
+ol.find b { font-weight: 600; }
+.note { font-size: 13.5px; color: var(--fg-2); }
+footer { font-size: 12.5px; color: var(--fg-3); border-top: 1px solid var(--rule); padding-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+@media (prefers-reduced-motion: no-preference) { circle.pt { transition: opacity .15s; } }
+
+.archscroll { overflow-x: auto; min-width: 0; }
+svg.arch { min-width: 820px; }
+svg.arch .bx { fill: var(--bg); stroke: var(--rule); stroke-width: 1.2; }
+svg.arch .bx.in { fill: var(--accent-soft); }
+svg.arch .bx.out { fill: var(--accent-soft); }
+svg.arch .bx.key { fill: var(--surface); stroke: var(--accent); stroke-width: 1.6; }
+svg.arch .opt { fill: var(--bg); stroke: var(--rule); }
+svg.arch .bt { font-size: 14px; font-weight: 600; fill: var(--fg); }
+svg.arch .bt2 { font-size: 13px; font-weight: 600; fill: var(--fg); }
+svg.arch .bs { font-size: 12.5px; fill: var(--fg-2); }
+svg.arch .bm { font-family: var(--f-mono); font-size: 12.5px; fill: var(--fg); }
+svg.arch .ar { stroke: var(--fg-3); stroke-width: 1.5; }
+svg.arch .ahead { fill: var(--fg-3); }
+svg.arch .band { stroke: var(--fg-3); stroke-width: 1; }
+svg.arch .tickv { stroke: var(--fg-3); stroke-width: 1; }
+#archImgBox.full .archimg { width: 1640px; max-width: none; }
+#seBox.full .archimg { width: 1700px; max-width: none; }
+.archimg { display: block; min-width: 760px; width: 100%; background: var(--paper); border-radius: 6px; padding: 8px; box-sizing: border-box; }
+dl.why { margin: 0; display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); gap: 12px 20px; font-size: 14px; }
+dl.why dt { font-weight: 600; }
+dl.why dd { margin: 0; color: var(--fg-2); max-width: 68ch; }
+@media (max-width: 620px) { dl.why { grid-template-columns: 1fr; gap: 4px; } dl.why dd { margin-bottom: 10px; } }
+
+nav.toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13.5px; padding-top: 4px; }
+nav.toc a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+nav.toc a:hover, nav.toc a:focus-visible { border-bottom-color: var(--accent); outline: none; }
+section[id] { scroll-margin-top: 16px; }
+.src { font-size: 12px; color: var(--fg-3); }
+.src .mono { font-size: 11.5px; }
+table.ov { min-width: 1080px; font-size: 13px; }
+table.ov td, table.ov th { white-space: normal; vertical-align: top; }
+table.ov td.txt { text-align: left; color: var(--fg-2); max-width: 230px; min-width: 150px; }
+table.ov td.num { font-family: var(--f-mono); font-size: 12.5px; white-space: nowrap; }
+table.ov tr.grp td { background: var(--bg); color: var(--fg); font-weight: 600; font-size: 12.5px; letter-spacing: .02em; text-align: left; padding-top: 10px; }
+table.ov tr.ref td { background: var(--accent-soft); }
+table.ov td.app { font-weight: 600; color: var(--fg); min-width: 170px; }
+.bar { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.bar i { display: block; height: 6px; border-radius: 0 3px 3px 0; background: var(--accent); }
+.bar span { min-width: 3.2em; text-align: right; }
+.pos { color: var(--good); } .neg { color: var(--bad); }
+table.plain td, table.plain th { white-space: normal; vertical-align: top; }
+table.plain td.txt { text-align: left; color: var(--fg-2); }
+.exps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 680px) { .exps { grid-template-columns: 1fr; } }
+.exp { border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; font-size: 14px; }
+.exp h3 { margin: 0; font-family: var(--f-display); font-size: 18px; font-weight: 600; text-wrap: balance; }
+.exp p { color: var(--fg-2); }
+.exp b { color: var(--fg); font-weight: 600; }
+.expn { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.part { border-top: 2px solid var(--fg); padding-top: 22px; gap: 12px; }
+.parttitle { font-size: clamp(26px, 4vw, 34px); }
+.callout { border: 1px solid var(--accent); border-radius: 10px; padding: 14px 16px; background: var(--accent-soft); display: flex; flex-direction: column; gap: 6px; }
+.callout p { color: var(--fg); max-width: 72ch; }
+
+details.code { border: 1px solid var(--rule); border-radius: 8px; background: var(--bg); }
+details.code summary { cursor: pointer; padding: 8px 12px; font-size: 13px; color: var(--fg-2); }
+details.code pre { margin: 0; padding: 12px; overflow-x: auto; max-height: 520px; font-family: var(--f-mono); font-size: 12px; line-height: 1.45; color: var(--fg); border-top: 1px solid var(--rule); }
+
+.archscroll.full .archimg { width: var(--fullw, 1700px); max-width: none; }
+.exp ul { margin: 0; padding-left: 18px; color: var(--fg-2); display: flex; flex-direction: column; gap: 4px; }
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Bartos lab · two-photon PV / SST classifier · all results to date</div>
+  <h1>Telling PV from SST interneurons by their activity alone</h1>
+  <p class="lede">Every approach tried so far, from hand-made activity features to CNNs, a Siamese network and whole-day sequence models, on the same 179 labeled cells of 5 training mice. Unless noted, each score is leave-one-mouse-out (LOMO): trained on 4 mice, tested on the 5th.</p>
+  <div class="chips">
+    <span class="chip">5 training mice · 179 labeled cells · 70 PV · 109 SST</span>
+    <span class="chip">90 baseline runs per cell (3 days × 30)</span>
+    <span class="chip">≈ 15.5 Hz · suite2p F, Fneu, spks</span>
+    <span class="chip">SOM-Cre external test: 4 mice, 121 cells (2311 excluded)</span>
+  </div>
+  <nav class="toc" aria-label="Sections">
+    <a href="#overview">Performance overview</a><a href="#inputs">Input changes</a><a href="#pooling">Pooling methods</a><a href="#windows">Window logits</a><a href="#experiments">Experiments</a><a href="#mice">Mouse by mouse</a><a href="#other">Other validations</a><a href="#lessons">What holds</a><a href="#exp1">Experiment 1 in detail</a><a href="#exp5">Experiment 5 in detail</a><a href="#next">Proposed next</a>
+  </nav>
+</header>
+
+<section id="overview">
+  <h2>Performance across experiments</h2>
+  <p class="muted">One row per approach: what goes in, the model, how its outputs are pooled into one score per cell, and how well that score separates PV from SST on a held-out mouse. SST is the positive class. Δ is the change in pooled AUROC against iteration 3 (0.876).</p>
+  <div class="fig">
+    <div class="tablewrap">__T_PERF__</div>
+    <p class="note">"3-seed ensemble" averages the logits of 3 seeds; "mean of 3 seeds" averages 3 single-seed scores; exp5 rows score each cell as the mean of its 3 day logits and use no <span class="mono">pop</span> and one global scale per channel. Balanced accuracy uses P(SST) = 0.5 for the feature classifiers and logit = 0 for the networks. Exp1 (MOMENT, ArcFace) has no leave-one-mouse-out score and isn't in the table; see <a href="#exp1">Experiment 1</a>.</p>
+    <p class="src">Code: <span class="mono">plots/overview_tables.py</span> → <span class="mono">plots/data/performance_overview.csv</span>, <span class="mono">plots/figures/overview_auroc.png</span>. The source file of every row is in the csv.</p>
+  </div>
+</section>
+
+<section id="inputs">
+  <h2>What changing the input did</h2>
+  <p class="muted">Each row changes one thing and keeps the rest, on the model named. Test-time occlusion keeps the trained model and alters one channel of the held-out mouse.</p>
+  <div class="fig">
+    <div class="tablewrap">__T_INPUTS__</div>
+    <p class="src">Code: <span class="mono">plots/overview_tables.py</span> → <span class="mono">plots/data/input_changes.csv</span>.</p>
+  </div>
+</section>
+
+<section id="pooling">
+  <h2>Pooling: from windows or tokens to one score per cell</h2>
+  <p class="muted">Inside a window, every CNN averages its feature maps over time (global average pooling). The tables below compare what happens after that: how window, run or day scores are combined. The feature classifiers average their 90 run logits.</p>
+  <div class="fig">
+    <div class="tablewrap">__T_POOL__</div>
+    <p class="take">How windows are combined changes AUROC by at most <b>0.01</b>: mean, median, trimmed mean and whole-run scoring are equivalent. Learned pooling over a whole day (attention or mean over tokens) is no better than averaging window logits: 0.890–0.897 per day against 0.888, within seed noise, and worse for the larger models. Averaging a cell's 3 days helps every model by <b>0.01–0.05</b>, more for the weaker ones.</p>
+    <p class="src">Code: <span class="mono">plots/overview_tables.py</span> → <span class="mono">plots/data/pooling_methods.csv</span>.</p>
+  </div>
+</section>
+
+<section id="windows">
+  <h2>Single windows are noisy; the cell score is their mean</h2>
+  <p class="muted">The logit of every non-overlapping 256-frame window of three held-out cells, one panel per recording day. The cells are the most confident, the median and the least confident of all 179, ranked by the absolute value of their mean logit. Model: the exp3 InceptionTime of each cell's leave-one-mouse-out fold (seed 0, 4 channels).</p>
+  <div class="fig">
+    <div class="archscroll" id="wlBox"><img class="archimg" src="__WL_PNG__" alt="Window logits of three held-out cells over three recording days. Most confident cell (6878 unit 436, SST): nearly all windows above 0, day means 4.7 to 9.0. Median cell (6878 unit 418, SST): 70 to 86 percent of windows above 0, single windows from minus 6 to plus 10. Least confident cell (5882 unit 94, SST, called PV): windows split about evenly around 0 on every day."></div>
+    <div class="tablewrap">__WL_PICKS__</div>
+    <p class="take">Even for the median cell, 15–30% of windows fall on the wrong side and single windows range from −6 to +10. The cell score is reliable because it averages 137–442 windows. The least confident cell is ambiguous all day on all 3 days, not on one bad day.</p>
+    <details class="code"><summary>Plotting code: <span class="mono">plots/window_logits.py</span></summary><pre><code>__WL_CODE__</code></pre></details>
+    <p class="src">Data: <span class="mono">plots/data/window_logits_exp3_seed0.csv</span> (every window of every held-out cell), <span class="mono">window_logits_exp3_seed0_picks.csv</span>. Figure: <span class="mono">plots/figures/window_logits_exp3_seed0.png</span>. The cell means match the saved LOMO scores to 4e-6.</p>
+  </div>
+</section>
+
+<section id="experiments">
+  <h2>The experiments, in the order they were run</h2>
+  <div class="exps">
+    <article class="exp">
+      <div class="expn">Exp1 · Sep–Oct 2026</div>
+      <h3>MOMENT embeddings and ArcFace metric learning</h3>
+      <p><b>Question.</b> Do a time-series foundation model's embeddings, or a network trained to pull each type towards a prototype, separate PV from SST?</p>
+      <p><b>Result.</b> MOMENT's clusters follow the mouse: 97% of 5882's runs land in one cluster. ArcFace separates the types partly on held-out 6878 (17° between the class means, overlapping). There is no leave-one-mouse-out score. <a href="#exp1">Details below.</a></p>
+    </article>
+    <article class="exp">
+      <div class="expn">Iterations 1–3</div>
+      <h3>Open-set classifier on activity features</h3>
+      <p><b>Question.</b> Can a few activity statistics per run separate PV from SST, and refuse cells that fit neither?</p>
+      <p><b>Approach.</b> Features per run, scaled within each mouse; logistic regression per run; mean of 90 run logits; Platt calibration, 90% conformal sets (Unsure) and a Mahalanobis novelty check (Other).</p>
+      <p><b>Result.</b> 21 → 8 → 6 features: pooled AUROC 0.809 → 0.868 → <b>0.876</b>. <span class="mono">pop_coupling</span> is the strongest feature; without it 0.806. It commits on 62% of labeled cells, 0.86 accurate when it does; most Unsure cells are SST.</p>
+    </article>
+    <article class="exp">
+      <div class="expn">Exp2</div>
+      <h3>Normalization, trimming, spectra and a Siamese network</h3>
+      <p><b>Result.</b> Don't trim runs to active stretches: the timing relative to the population is the signal. Spectral features alone reach <b>0.919</b> and are the best feature set on 5882 (0.774). The Siamese network reaches 0.903 (2-seed ensemble) but is unstable across seeds, and its embedding learns the mouse.</p>
+    </article>
+    <article class="exp">
+      <div class="expn">Exp3</div>
+      <h3>CNNs on 16.5-s signal windows</h3>
+      <p><b>Result.</b> Trained CNNs reach <b>0.945–0.949</b> pooled (+0.07 over iteration 3, interval excludes 0); the architecture barely matters. <span class="mono">pop</span> is essential: retrained without it 0.90, and swapping it sends every cell to SST. 64-frame windows do almost as well, and the scoring rule doesn't matter. As the open-set score it commits on 91% of cells instead of 62%. Leave one day out: 0.969.</p>
+    </article>
+    <article class="exp">
+      <div class="expn">SOM-Cre test</div>
+      <h3>External test on SOM-Cre mice (all SST)</h3>
+      <p><b>Result.</b> Iteration 3 calls <b>69%</b> of the 121 cells SST; the InceptionTime only <b>16%</b> (36% without <span class="mono">pop</span>). The networks don't transfer to the 2021 recording setup; the features transfer better.</p>
+    </article>
+    <article class="exp">
+      <div class="expn">Exp4 / 4a</div>
+      <h3>SOM-Cre mice added to training</h3>
+      <p><b>Result.</b> With 3 SOM-Cre mice in training (exp4), or just 1 (exp4a), every held-out SOM-Cre cell is called SST, while PV / SST ranking on new training mice is unchanged (0.920 / 0.911 against 0.929). The confidence pattern points to a recording shortcut; scoring the 2021 PV-Cre mice would settle it.</p>
+    </article>
+    <article class="exp">
+      <div class="expn">Exp5</div>
+      <h3>Whole recording day in one pass</h3>
+      <p><b>Result.</b> Without <span class="mono">pop</span>, a whole-day model matches window averaging (0.897 vs 0.888 per day; 0.915 vs 0.901 per cell) but doesn't beat it, and larger models overfit. The day embeddings group by cell type, not by individual cell. <a href="#exp5">Details below.</a></p>
+    </article>
+  </div>
+</section>
+
+<section id="mice">
+  <h2>Mouse by mouse</h2>
+  <div class="fig">
+    <div class="figbar"><div><div class="figtitle">LOMO AUROC per held-out mouse, main approaches</div><div class="figsub">Darker = higher. Exp5 rows: per cell, mean of 3 seeds.</div></div></div>
+    <div class="tablewrap">__T_MICE__</div>
+    <p class="take">5882 is unsolved by every approach: <b>0.67–0.82</b>. Its best scores are the exp5 dilated-convolution model (0.824, no <span class="mono">pop</span>) and the spectral features (0.774); removing <span class="mono">pop</span> from the exp3 CNNs helps it slightly (0.707 → 0.726–0.750). 5950 and 5954 are nearly solved by everything. 5952 (6 PV cells) gains most from the CNNs (0.886 → 0.965), and 6878 depends most on <span class="mono">pop</span> (0.989 → 0.886 without it).</p>
+    <p class="src">Code: <span class="mono">plots/overview_tables.py</span> → <span class="mono">plots/figures/per_mouse_heatmap.png</span>.</p>
+  </div>
+</section>
+
+<section id="other">
+  <h2>Other validations</h2>
+  <div class="fig">
+    <div class="tablewrap">__T_OTHER__</div>
+    <p class="src">Code: <span class="mono">plots/overview_tables.py</span> → <span class="mono">plots/data/other_validations.csv</span>. The SOM-Cre shares are copied from <span class="mono">reviews/som_cre_external_test.md</span>.</p>
+  </div>
+</section>
+
+<section id="lessons">
+  <h2>What holds across experiments</h2>
+  <ol class="find">
+    <li><b>How a cell follows the population is the strongest signal.</b> Removing it costs 0.07 pooled AUROC from the features and 0.04–0.05 from the CNNs; zeroing it in a trained CNN costs 0.24.</li>
+    <li><b>Learned models beat hand-made features, but the architecture barely matters.</b> All trained CNNs land within 0.01 of each other (0.945–0.949). The gain is mostly in pooled AUROC: scores are on a more comparable scale across mice.</li>
+    <li><b>More temporal context doesn't help.</b> 4-s windows nearly match 16.5-s ones, and a whole day in one pass matches averaging windows. What separates PV from SST is visible within seconds.</li>
+    <li><b>Pooling hardly matters.</b> Mean, median, trimmed, whole-run, learned mean and attention pooling all land within about 0.01; averaging a cell's 3 days helps a little.</li>
+    <li><b>5882 is unsolved</b> (0.67–0.82), and PV is the weaker class (PV recall about 0.80 against SST 0.90–0.95).</li>
+    <li><b>Transfer to another recording setup is the open problem.</b> The networks call most SOM-Cre cells PV; adding SOM-Cre mice to training fixes that only through a likely shortcut.</li>
+    <li><b>Unsupervised embeddings follow the recording first.</b> MOMENT's clusters split by mouse (Exp1), and every learned embedding still lets the mouse be decoded. Any pretraining has to be designed against that.</li>
+    <li><b>Embeddings separate types, not individual cells.</b> In exp5, a day's 5 nearest days from other cells share its type 74–78% of the time (54% at random), but only 4–16% of days have another day of the same cell as nearest neighbour.</li>
+  </ol>
+</section>
+
+<section id="exp1" class="part">
+  <div class="eyebrow">Experiment 1 · Sep–Oct 2026 · archived in OLD_DONTUSE/</div>
+  <h2 class="parttitle">MOMENT foundation-model embeddings and ArcFace metric learning</h2>
+  <p class="lede">The first attempt, before any leave-one-mouse-out evaluation. Pipeline A embedded each baseline run's <span class="mono">spks</span> with the frozen MOMENT-1-large model and clustered the embeddings. Pipeline B trained a 1D ResNet with an ArcFace loss, an angular-margin form of similarity learning that pulls each class towards a learned prototype. The archived code contains no pairwise Siamese network; that came in Exp2.</p>
+  <div class="fig">
+    <div class="figbar"><div><div class="figtitle">Architecture of both pipelines</div><div class="figsub">Parameter count read from the archived model class.</div></div><div class="seg" role="group" aria-label="Diagram size" data-zoom="e1Box"><button data-k="fit" aria-pressed="true">Fit</button><button data-k="full" aria-pressed="false">Full size</button></div></div>
+    <div class="archscroll" id="e1Box" style="--fullw:1700px"><img class="archimg" src="__EXP1_SVG__" alt="Experiment 1 diagram. Pipeline A: one baseline run of one ROI's spks, interpolated to 512 steps, embedded by frozen MOMENT-1-large into 1,024 dimensions, averaged over patches and optionally over the unit's runs, then UMAP plus k-means with k = 2, compared with PV and SST labels. Pipeline B: a 512-frame spks window through a 1D ResNet (stem and 4 stages of 2 residual blocks, 64 to 512 channels), global average and max pooling, a 128-dimensional embedding, an ArcFace head with 2 class prototypes, and cross-entropy."></div>
+    <p class="src">Code: <span class="mono">plots/exp1_moment_arcface.py</span> → <span class="mono">plots/figures/exp1_moment_arcface_architecture.svg</span>. Archived pipeline code: <span class="mono">OLD_DONTUSE/encoder/create_moment_embeddings.py</span>, <span class="mono">learn_embeddings.py</span>.</p>
+  </div>
+  <div class="fig">
+    <div class="figtitle">Results</div>
+    <div class="tablewrap"><table class="ov plain" style="min-width:760px"><thead><tr><th>Analysis</th><th>Data</th><th>Result</th></tr></thead><tbody>
+      <tr><td class="txt app">MOMENT run embeddings, k-means k = 2</td><td class="txt">5882 and 5950: 439 ROIs × 90 runs = 39,510 run embeddings</td><td class="txt">The clusters follow the mouse: 97% of 5882's runs fall in cluster 1, and 95% of cluster 0 comes from 5950. Among labeled runs, the SST share is 61% in one cluster and 55% in the other (odds ratio 0.77).</td></tr>
+      <tr><td class="txt app">MOMENT unit embeddings (mean over runs), k = 2</td><td class="txt">5 mice, 1,623 ROIs, 179 labeled</td><td class="txt">One cluster of 1,575 units and one of 48 (18 SST, 0 PV). PV units gather in one region of the projection, but k = 2 doesn't separate the types.</td></tr>
+      <tr><td class="txt app">1D ResNet + ArcFace, unit embeddings</td><td class="txt">Trained on 4 mice (117 labeled cells); 6878 held out (62)</td><td class="txt">Angle to the PV prototype, training mice: PV 140° ± 16°, SST 171° ± 8° (difference 31°). Held-out 6878: PV 155° ± 13°, SST 173° ± 6° (17°), overlapping. All units sit 120–180° from the PV prototype, far from both prototypes, so the intended angular geometry didn't form.</td></tr>
+    </tbody></table></div>
+    <div class="tablewrap">__EXP1_KMEANS__</div>
+    <p class="take">MOMENT's embeddings group runs by recording, not by cell type. It also saw only <span class="mono">spks</span>, with each run stretched to 512 steps, so the time scale differed between runs. ArcFace separated the types partly on a held-out mouse, but no comparable score was computed. The later experiments changed exactly these points: per-mouse scaling and mouse-balanced sampling, the original frame rate, the population channel, and leave-one-mouse-out evaluation.</p>
+    <p class="src">Table of clusters by mouse: <span class="mono">plots/data/exp1_moment_kmeans_by_mouse.csv</span>, from the saved k-means output in <span class="mono">Data_2P_F_data/clustering_results/</span>. ArcFace angles are read from the original figure below.</p>
+  </div>
+  <div class="fig">
+    <div class="figbar"><div><div class="figtitle">Original figures</div><div class="figsub">Made by <span class="mono">OLD_DONTUSE/visualization/find_clusters.py</span>, <span class="mono">visualization.py</span> and <span class="mono">visualize_hypersphere.py</span>; resized copies in <span class="mono">plots/figures/exp1_*.jpg</span>.</div></div></div>
+    <div class="figsub">MOMENT run embeddings, k = 2, with PV / SST labels (5882 and 5950)</div>
+    <div class="archscroll"><img class="archimg" src="__EXP1_IMG_RUNS__" alt="Two-dimensional projection of 39,510 MOMENT run embeddings with two k-means clusters; PV and SST runs are spread across both clusters."></div>
+    <div class="figsub">MOMENT unit embeddings, k = 2 (5 mice)</div>
+    <div class="archscroll"><img class="archimg" src="__EXP1_IMG_UNITS__" alt="Projection of 1,623 unit embeddings; one large cluster and one small cluster of 48 units holding 18 SST cells and no PV cells."></div>
+    <div class="figsub">ArcFace hypersphere: 4 training mice vs held-out 6878</div>
+    <div class="archscroll"><img class="archimg" src="__EXP1_IMG_ARC__" alt="ArcFace unit embeddings on the hypersphere and angle histograms; PV and SST separate by 31 degrees on training mice and 17 degrees on the held-out mouse, with overlap."></div>
+  </div>
+</section>
+
+<section id="exp5" class="part">
+  <div class="eyebrow">Experiment 5 · phase 1</div>
+  <h2 class="parttitle">Does a whole recording day beat averaged windows?</h2>
+  <p class="lede">Each model reads one cell's entire baseline day (30 runs, 13–51 min) in a single forward pass and outputs one PV / SST logit. The control is the exp3 InceptionTime: trained on random 256-frame windows, then scored on every non-overlapping 256-frame window of the day, with the window logits averaged. No population channel is used anywhere.</p>
+  <div class="chips">
+    <span class="chip">537 sessions (3 days per cell)</span>
+    <span class="chip">12,150–47,153 frames at 15.49 Hz</span>
+    <span class="chip">seeds 0, 1, 2</span>
+    <span class="chip">NEMO job 8946545</span>
+  </div>
+  <p class="src">Code for every Experiment 5 figure: <span class="mono">plots/exp5_figures.py</span> → <span class="mono">plots/data/exp5_summary.json</span>, <span class="mono">exp5_variant_summary.csv</span>, <span class="mono">exp5_neighbours.csv</span>, <span class="mono">plots/figures/exp5_*.png</span>.</p>
+</section>
+
+
+<section aria-label="Answer">
+  <div class="verdict">
+    <div><span class="k">Best whole-day model</span><span class="v">0.897</span><span class="s">Transformer, d 32 · per-session AUROC, ± 0.007 over seeds</span></div>
+    <div><span class="k">Window-average control</span><span class="v">0.888</span><span class="s">0.894 without <span class="mono">neu</span> · ± 0.003 / 0.001</span></div>
+    <div><span class="k">Mean pooling, no context layer</span><span class="v">0.890</span><span class="s">matches the transformer · ± 0.003</span></div>
+  </div>
+  <p class="muted">The answer is no. Whole-day input matches window averaging but doesn't beat it, the long-range context layer adds nothing measurable, and the larger session models overfit.</p>
+</section>
+
+<section>
+  <h2>How well each model separates PV from SST</h2>
+  <div class="fig" id="figDots">
+    <div class="figbar">
+      <div><div class="figtitle">AUROC on the held-out mouse, pooled over 5 folds</div><div class="figsub">Small dots are seeds 0–2; the large dot is their mean. The shaded band is the window-average control's seed range.</div></div>
+      <div class="seg" role="group" aria-label="Scoring unit"><button id="u-session" aria-pressed="true">Per session</button><button id="u-cell" aria-pressed="false">Per cell</button></div>
+    </div>
+    <div class="legend"><span><i class="sw" style="background:var(--accent)"></i>Whole-day session model</span><span><i class="sw" style="background:var(--ctrl)"></i>Window-average control</span></div>
+    <div id="dots"></div>
+    <p class="take" id="dotsTake"></p>
+  </div>
+</section>
+
+<section>
+  <h2>Architecture</h2>
+  <p class="muted">Every session model is the same SessionEncoder; the variants differ only in the context layer, the pooling, the embedding size d, and whether <span class="mono">neu</span> is an input. The window-average control is the exp3 InceptionTime, retrained here on the same inputs.</p>
+
+  <div class="fig">
+    <div class="figbar"><div><div class="figtitle">SessionEncoder (transformer, d = 32): how the InceptionTime CNN stem feeds the transformer</div><div class="figsub">Top: the CNN stem and ×16 downsampling at the full frame rate, the hand-off to tokens, then 2 transformer layers, attention pooling and the head. Bottom: inside one Inception module, one transformer layer, and the pooling. Parameter counts are read from the model code.</div></div><div class="seg" role="group" aria-label="Diagram size"><button id="se-fit" aria-pressed="true">Fit</button><button id="se-full" aria-pressed="false">Full size</button></div></div>
+    <div class="archscroll" id="seBox"><img class="archimg" src="__SE_SVG__" alt="SessionEncoder diagram. Row 1: one recording day (4 channels × T frames, T = 12,150 to 47,153) passes through 3 Inception modules with one residual shortcut (128 × T), then two strided convolutions (kernel 8, stride 4) to d × T/16 tokens, 759 to 2,947 per day, each seeing 150 frames. Hand-off: transpose to L × d, pad and mask, add sinusoidal positions. Row 2: 2 pre-norm transformer layers (self-attention with 4 heads plus feed-forward, 8,544 parameters each), attention pooling to a d-dimensional day embedding, dropout and a linear layer to the day logit, and the cell score as the mean of 3 day logits. Insets show the Inception module, the transformer layer with its two residual connections, and the attention pooling."></div>
+    <p class="src">Code: <span class="mono">plots/exp5_architecture_diagram.py</span> → <span class="mono">exp5_session_embedding/figures/session_encoder_architecture.svg</span> (and <span class="mono">.png</span>). Model: <span class="mono">exp5_session_embedding/session_models.py</span>.</p>
+    <div class="chips">
+      <span class="chip">Transformer d 32 · 282,818 params</span>
+      <span class="chip">d 64 · 391,810</span>
+      <span class="chip">d 128 · 760,322</span>
+      <span class="chip">Dilated conv d 64 · 449,666</span>
+      <span class="chip">Mean pooling d 64 · 322,753</span>
+    </div>
+  </div>
+
+  <div class="fig">
+    <div class="figbar"><div><div class="figtitle">Window-average control: exp3 InceptionTime</div><div class="figsub">The existing diagram from <span class="mono">exp3_CNN/figures/inceptiontime_architecture.drawio</span>, drawn for the exp3 model.</div></div><div class="seg" role="group" aria-label="Diagram size"><button id="z-fit" aria-pressed="true">Fit</button><button id="z-full" aria-pressed="false">Full size</button></div></div>
+    <div class="archscroll" id="archImgBox"><img class="archimg" src="__ARCHPNG__" alt="InceptionTime architecture: input window of 256 frames, two residual blocks of three Inception modules each, global average pooling to a 128-d embedding, a linear layer to one window logit, and the cell score as the mean logit over all windows. Inset: one Inception module with a bottleneck, three parallel convolutions with kernels 39, 19 and 9, a max-pool branch, concatenation and BatchNorm with ReLU."></div>
+    <p class="take">In exp5 it differs from the drawing in three ways. The input is <b>3 × 256</b> (spks, dff, neu, with no <span class="mono">pop</span>), so the model has 471,745 parameters. Scaling is one global constant per channel instead of per mouse. Each day is scored on its own: the mean over that day's windows, not over all 3 days.</p>
+  </div>
+
+  <div class="fig">
+    <div class="figbar"><div><div class="figtitle">Why it is built this way</div></div></div>
+    <dl class="why">
+      <dt>Whole day as one input</dt>
+      <dd>Averaging windows assumes that every 16.5-s stretch is equally informative and independent of the others. One pass over the day lets the model weight informative stretches and use structure over minutes, such as state changes or rare bursts, if it exists. The day is also the unit you want to embed: one recording per cell, kept separate across days, for the later category-discovery phase.</dd>
+      <dt>Inception stem at the full frame rate</dt>
+      <dd>It is the best window model from exp3. Its three kernel lengths (2.5, 1.2 and 0.6 s) span calcium-event rise and decay. Reusing it means the session models and the control start from the same kind of local features, so a difference comes from what happens after the stem.</dd>
+      <dt>GroupNorm instead of BatchNorm</dt>
+      <dd>Sessions differ in length (12k–47k frames) and run through the stem one at a time. BatchNorm would mix statistics across sessions and mice; GroupNorm normalizes each session on its own, so no padding is needed.</dd>
+      <dt>Learned ×16 downsampling</dt>
+      <dd>Attention cost grows with the square of the length: 47k frames give 2.2 billion pairs per layer and head, against about 9 million at 3,000 tokens. Calcium events last about 1 s, so about 1 token per second keeps the structure over minutes that the context layer is for. The downsampling is learned and comes after the full-rate stem, so fast detail is summarized, not discarded.</dd>
+      <dt>Three context layers</dt>
+      <dd>The transformer lets any two moments of the day interact. The dilated convolutions build context from local to global with a fixed 34-min reach and a bias towards neighbors. <b>None</b> with mean pooling is the control: it averages local features inside the model. If it matches the others, long-range context adds nothing, which is what happened.</dd>
+      <dt>Attention pooling</dt>
+      <dd>It gives each token a learned weight, so a few informative stretches can dominate the day's embedding instead of being diluted by quiet periods.</dd>
+      <dt>Run-start marker</dt>
+      <dd>The 30 runs are separate acquisitions joined end to end. The marker tells the model where each join is, so a jump at a join isn't read as an event.</dd>
+      <dt>No population channel</dt>
+      <dd>No statistic from other cells enters a cell's input, so each cell is treated as an independent recording.</dd>
+      <dt>d = 32, 64 and 128, all reported</dt>
+      <dd>The embedding size is a capacity choice with no known optimum. With about 430 training sessions per fold, smaller is safer. None of the sizes is selected on the held-out mouse.</dd>
+      <dt>A control on the same inputs</dt>
+      <dd>The window model sees the same sessions, channels and scaling. The only difference is chunk-and-average versus one pass, which is the question.</dd>
+    </dl>
+  </div>
+
+  <p class="note">Training, fixed in advance: session models 600 steps of 16 sessions, the window control 1,500 steps of 128 windows, the last step evaluated. The main metric scores each day on its own. The per-cell score is the mean of a cell's 3 day logits.</p>
+</section>
+
+
+<section>
+  <h2>Bigger embeddings memorize the training sessions</h2>
+  <div class="fig">
+    <div class="figbar"><div><div class="figtitle">Transformer session model at d = 32, 64 and 128</div><div class="figsub">About 430 training sessions per fold. Left: final training loss, mean of 15 runs (5 folds × 3 seeds). Right: per-session test AUROC for each seed.</div></div></div>
+    <div class="two">
+      <div><div class="figsub">Final training loss</div><div id="ofLoss"></div></div>
+      <div><div class="figsub">Test AUROC per session</div><div id="ofAuc"></div></div>
+    </div>
+    <p class="take">As training loss falls from <b>0.30 to 0.05</b>, test AUROC falls from <b>0.897 to 0.798</b> and its spread over seeds grows. d 32 is simply the least overfitted size. Picking it as "best" uses the test mice, so the trend is the robust result, not the d 32 score.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Mouse by mouse</h2>
+  <div class="fig" id="figHm">
+    <div class="figbar">
+      <div><div class="figtitle">AUROC per held-out mouse, mean of 3 seeds</div><div class="figsub">Darker = higher. Cell counts are PV / SST.</div></div>
+      <div class="seg" role="group" aria-label="Scoring unit"><button id="h-session" aria-pressed="true">Per session</button><button id="h-cell" aria-pressed="false">Per cell</button></div>
+    </div>
+    <div class="tablewrap"><table id="hm"></table></div>
+    <p class="take">5882 is the hardest mouse for every model. Most session models score <b>0.77–0.80</b> on it, against 0.71 for the window control with <span class="mono">neu</span>, but the control without <span class="mono">neu</span> also reaches 0.78. On 5952, both window controls are best (0.86–0.87).</p>
+  </div>
+</section>
+
+<section>
+  <h2>The learned representation</h2>
+  <p class="muted">Each session model maps a day to a d-dimensional embedding before its logit. Each fold's model embeds only its own held-out mouse, so spaces from different folds can't be overlaid. Pick one fold to look at. The projection is that fold's first two principal components, with PC1 flipped so that SST lies on the right. Each axis is stretched to fill the plot. PC1 usually carries most of the variance (shown on the axis), so the vertical spread is magnified.</p>
+  <div class="callout"><div class="figtitle">How the embeddings group</div><p>Computed from the saved embeddings. For each day, its 5 nearest days from other cells share its cell type <b>74–78%</b> of the time, against <b>54%</b> for random neighbors. But only <b>4–16%</b> of days have another day of the same cell as their nearest neighbor. So the embedding groups cells by type, but hardly recognizes an individual cell across its days.</p></div>
+  <div class="fig" id="figEmb">
+    <div class="controls">
+      <label for="selV">Model <select id="selV"></select></label>
+      <label for="selM">Held-out mouse <select id="selM"></select></label>
+      <label for="selS">Seed <select id="selS"><option>0</option><option>1</option><option>2</option></select></label>
+      <label for="chkLink"><input type="checkbox" id="chkLink" checked> Join a cell's 3 days</label>
+      <div class="seg" role="group" aria-label="Color by"><button id="c-type" aria-pressed="true">Cell type</button><button id="c-day" aria-pressed="false">Day</button></div>
+    </div>
+    <div class="legend" id="embLegend"></div>
+    <div class="scatterbox">
+      <div id="scatter"></div>
+      <div class="stats" id="embStats"></div>
+    </div>
+  </div>
+  <div class="fig">
+    <div class="figbar"><div><div class="figtitle">Neighborhoods in the full embedding, mean over 5 folds × 3 seeds</div><div class="figsub">Cosine similarity, within each held-out mouse.</div></div></div>
+    <div class="tablewrap"><table id="nbr"></table></div>
+    <p class="take">Mean pooling (no context layer) keeps the most cell identity (16%); the largest transformer keeps the least (4%). Type agreement is similar for all models.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Findings</h2>
+  <ol class="find">
+    <li><b>Whole-day input is as good as window averaging, not better.</b> 0.897 for the best session model against 0.888 / 0.894 for the control, within seed noise.</li>
+    <li><b>The long-range layer adds nothing measurable.</b> Mean pooling without a context layer (0.890) matches the transformer at d 32 and beats it at d 64 and 128. What separates PV from SST here is local: the event structure the stem sees within seconds.</li>
+    <li><b>Larger session models overfit</b>, as the d 32 → 128 trend shows. 600 steps is too many for d 64 and 128.</li>
+    <li><b><span class="mono">neu</span> doesn't matter.</b> Session d 64: 0.852 with, 0.837 without. Window control: 0.888 with, 0.894 without. Both differences are within seed noise.</li>
+    <li><b>Without the population channel, the level is about 0.89 per session and 0.90–0.92 per cell</b>, the same as the exp3 retrain without <span class="mono">pop</span>. The earlier 0.946 needed <span class="mono">pop</span>.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Compute</h2>
+  <div class="tablewrap"><table id="comp"></table></div>
+  <p class="note">Measured per fold on L40S and RTX PRO 6000 nodes, mean of 15 runs. The whole array took about 16 min once it was running.</p>
+</section>
+
+<section id="next" class="part">
+  <div class="eyebrow">Proposed next · plan, nothing run</div>
+  <h2 class="parttitle">Session embeddings learned without labels, across days</h2>
+  <p class="lede">Pretrain an encoder so that two recording days of the same unit map close together and other units map apart. Then put a classifier, or clustering with an open number of clusters, on the frozen session embeddings. The encoder reads two channels, <span class="mono">spks</span> and <span class="mono">pop</span>.</p>
+  <div class="fig">
+    <div class="figbar"><div><div class="figtitle">Proposed pipeline</div><div class="figsub">Pretraining on top, downstream uses below, the recurrent context option bottom left.</div></div><div class="seg" role="group" aria-label="Diagram size" data-zoom="prBox"><button data-k="fit" aria-pressed="true">Fit</button><button data-k="full" aria-pressed="false">Full size</button></div></div>
+    <div class="archscroll" id="prBox" style="--fullw:1700px"><img class="archimg" src="__PROP_SVG__" alt="Proposed pipeline. Two days of the same unit, each 2 channels (spks and pop) over a whole day, pass through a shared exp5 SessionEncoder (Inception stem, ×16 downsampling, a context layer that is none, a transformer or a bidirectional GRU or LSTM, attention pooling) to a 32-dimensional session embedding, a projection head and an InfoNCE loss whose negatives are other units of the same mouse and day. Downstream, the frozen embeddings feed a PV versus SST linear probe, clustering with an open number of clusters, cross-day re-identification and the SOM-Cre transfer test."></div>
+    <p class="src">Code: <span class="mono">plots/proposal_diagram.py</span> → <span class="mono">plots/figures/proposal_session_contrastive.svg</span>.</p>
+  </div>
+
+  <div class="exps">
+    <article class="exp">
+      <div class="expn">RNNs and LSTMs</div>
+      <h3>One embedding per session from a recurrent network</h3>
+      <p><b>So far.</b> No RNN or LSTM has been trained. Exp3 considered an LSTM over windows and set it aside, because longer context added little.</p>
+      <p><b>How.</b> A recurrent net (LSTM, or the lighter GRU), run both forwards and backwards over the session, with its hidden states pooled into one vector. On raw frames it would step 12k–47k times per session, which is slow and loses gradient over that distance. On the exp5 tokens (about 1 per second, 759–2,947 per day) it is practical, as in CNN + LSTM hybrids for time series. So it slots in as a fourth context option of the exp5 encoder.</p>
+      <p><b>Expectation.</b> For PV / SST, little gain: transformer, dilated convolutions and plain mean pooling all reached about 0.89 per session. It is worth including as one context option in the pretraining, not as a separate experiment.</p>
+    </article>
+    <article class="exp">
+      <div class="expn">Pretraining task</div>
+      <h3>Same unit, different days</h3>
+      <p><b>Pairs.</b> Positive: two days of one unit. Negatives: other units of the <b>same mouse and day</b>, so recording, mouse and day can't be used as shortcuts (the exp2 Siamese failure). Loss: InfoNCE over the batch, as in SimCLR.</p>
+      <p><b>Inputs, spks + pop.</b> <span class="mono">pop</span> is identical for all units of a field of view on a day, so it can't tell units apart. The encoder has to use how the unit's <span class="mono">spks</span> follow <span class="mono">pop</span>, which is exactly the coupling that separates PV from SST.</p>
+      <p><b>spks + neu instead.</b> <span class="mono">neu</span> comes from each cell's own neighbourhood and may let the encoder recognize a unit by its location across days. It also overlaps with <span class="mono">pop</span> (r ≈ 0.67 at 1 s). Run it as the comparison, not the default.</p>
+      <p><b>Data.</b> Every curated cell can be used, about 612 cells × 3 days, not only the 179 labeled ones.</p>
+    </article>
+    <article class="exp">
+      <div class="expn">Encoder</div>
+      <h3>Reuse the exp5 SessionEncoder</h3>
+      <p><b>Choice.</b> The exp5 encoder already turns a whole day into one vector, handles any session length, and at d = 32 was the best and least overfitted session model. For pretraining it needs only a 2-channel input (plus the run-start marker).</p>
+      <p><b>Baseline.</b> The exp3 InceptionTime on windows, with the mean of its window embeddings as the session embedding. It matched the session models in exp5 and is cheaper to train.</p>
+      <p><b>Variants.</b> The context layer is none, transformer or recurrent; d is 32, or 16 for a smaller model.</p>
+    </article>
+    <article class="exp">
+      <div class="expn">How to judge it</div>
+      <h3>Fixed before training</h3>
+      <p>The plan is to keep the encoder frozen and fix these checks in advance:</p>
+      <ul>
+        <li><b>PV vs SST linear probe</b>, leave one mouse out, against the supervised 0.897 per session.</li>
+        <li><b>Cluster agreement</b> with PV / SST, and how many clusters the data supports.</li>
+        <li><b>Cross-day re-identification</b>, against 4–16% for the supervised exp5 embeddings.</li>
+        <li><b>How well the mouse can be decoded</b> from the embedding, against 0.76 for exp3; lower is better.</li>
+        <li><b>SOM-Cre transfer.</b></li>
+      </ul>
+      <p>The channel study should run first, so its supervised spks + pop and spks + neu scores are the baselines.</p>
+    </article>
+  </div>
+
+  <div class="fig">
+    <div class="figtitle">Where each part of the architecture comes from</div>
+    <div class="tablewrap"><table class="ov plain" style="min-width:900px"><thead><tr><th>Component</th><th>Used in</th><th>Origin</th><th>Why it is here</th></tr></thead><tbody>
+      <tr><td class="txt app">Inception module (parallel kernels 39 / 19 / 9 + max-pool, 1×1 bottleneck)</td><td class="txt">exp3, exp5</td><td class="txt">GoogLeNet (Szegedy et al., 2015); adapted to time series as InceptionTime (Ismail Fawaz et al., 2020)</td><td class="txt">Several time scales at once: 2.5, 1.2 and 0.6 s match calcium-event rise and decay. InceptionTime is among the strongest deep models on time-series classification benchmarks.</td></tr>
+      <tr><td class="txt app">Residual shortcuts, global average pooling</td><td class="txt">exp1, exp3, exp5</td><td class="txt">ResNet (He et al., 2016); 1D ResNet / FCN baselines for time series (Wang et al., 2017)</td><td class="txt">Stable training of deeper stacks; average pooling makes the output independent of the window position.</td></tr>
+      <tr><td class="txt app">GroupNorm</td><td class="txt">exp5</td><td class="txt">Wu &amp; He (2018)</td><td class="txt">Normalizes each session on its own, so sessions of different lengths run without padding and without sharing statistics across mice.</td></tr>
+      <tr><td class="txt app">Strided-convolution front end, then a transformer</td><td class="txt">exp5</td><td class="txt">The pattern of speech models such as wav2vec 2.0 (Baevski et al., 2020)</td><td class="txt">Attention cost grows with the square of the length; downsampling 16× after a full-rate CNN keeps the cost practical without discarding fast detail first.</td></tr>
+      <tr><td class="txt app">Transformer encoder, pre-norm, sinusoidal positions</td><td class="txt">exp5</td><td class="txt">Vaswani et al. (2017); pre-norm: Xiong et al. (2020)</td><td class="txt">Lets any moment of the day draw on any other; pre-norm trains more stably.</td></tr>
+      <tr><td class="txt app">Dilated convolutions (TCN)</td><td class="txt">exp5</td><td class="txt">WaveNet (van den Oord et al., 2016); Bai et al. (2018)</td><td class="txt">Long reach (34 min) at linear cost, with a bias towards nearby moments.</td></tr>
+      <tr><td class="txt app">Attention pooling (tanh scoring, softmax over tokens)</td><td class="txt">exp5</td><td class="txt">Attention-based multiple-instance learning (Ilse et al., 2018); for neuronal cell types, LOLCAT pools snippet embeddings with attention (Schneider et al., 2023)</td><td class="txt">A session is a bag of moments: informative stretches can weigh more than quiet ones.</td></tr>
+      <tr><td class="txt app">LSTM / GRU</td><td class="txt">proposed</td><td class="txt">Hochreiter &amp; Schmidhuber (1997); Cho et al. (2014); CNN + LSTM for time series: LSTM-FCN (Karim et al., 2018), DeepConvLSTM (Ordóñez &amp; Roggen, 2016)</td><td class="txt">Sequential memory over the day, as an alternative context layer.</td></tr>
+      <tr><td class="txt app">Siamese pairs; ArcFace</td><td class="txt">exp2; exp1</td><td class="txt">Bromley et al. (1993), Koch et al. (2015); Deng et al. (2019)</td><td class="txt">Similarity learning from labeled pairs or class prototypes.</td></tr>
+      <tr><td class="txt app">Contrastive pretraining (InfoNCE)</td><td class="txt">proposed</td><td class="txt">CPC (van den Oord et al., 2018), SimCLR (Chen et al., 2020); for time series TS2Vec (Yue et al., 2022); for neural data CEBRA (Schneider, Lee &amp; Mathis, 2023)</td><td class="txt">Learns an embedding without labels from what should stay the same (here: the unit across days).</td></tr>
+      <tr><td class="txt app">Per-neuron, time-invariant embedding with a population input</td><td class="txt">proposed</td><td class="txt">NeuPRINT (Mi et al., 2023), which predicts transcriptomic types from calcium imaging, evaluated on Bugeon et al. (2022), mouse V1 with Pvalb, Sst, Vip and Lamp5 cells</td><td class="txt">The closest precedent for this plan. Bugeon et al. also found that how a cell follows brain state predicts its type, in line with the pop-coupling result here.</td></tr>
+      <tr><td class="txt app">Frozen foundation model</td><td class="txt">exp1</td><td class="txt">MOMENT (Goswami et al., 2024)</td><td class="txt">Embeddings without any training; here they followed the mouse.</td></tr>
+    </tbody></table></div>
+    <p class="take">The design choices are mostly derived from this project's own measurements: the timing relative to the population (exp2), the insensitivity to architecture (exp3), the small gain from longer windows (exp3), and the attention cost and data size (exp5). The published works supply the building blocks.</p>
+    <p class="note">References are given from memory, with author and year; check them before citing in a manuscript.</p>
+  </div>
+</section>
+
+<footer>
+  <span>Every plot and table on this page is reproduced by the scripts in <span class="mono">2p_classifier/plots/</span> (see its README): <span class="mono">overview_tables.py</span>, <span class="mono">exp5_figures.py</span>, and <span class="mono">artifact/build_artifact.py</span>, which assembles this page.</span>
+  <span>Write-ups: <span class="mono">reviews/open_set_classifier_overview.md</span>, <span class="mono">exp2_Siamese/FINDINGS.md</span>, <span class="mono">exp3_CNN/FINDINGS.md</span>, <span class="mono">reviews/inceptiontime_validation_tables.md</span>, <span class="mono">reviews/som_cre_external_test.md</span>, <span class="mono">exp4_SOM_transfer/FINDINGS.md</span>, <span class="mono">exp5_session_embedding/README.md</span>.</span>
+</footer>
+</div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(() => {
+const D = JSON.parse(document.getElementById('data').textContent);
+const NAME = {
+  window_avg: 'Window average', window_avg_noneu: 'Window average, no neu',
+  session_attn_d32: 'Transformer, d 32', session_attn_d64: 'Transformer, d 64', session_attn_d128: 'Transformer, d 128',
+  session_attn_d64_noneu: 'Transformer, d 64, no neu', session_tcn_d64: 'Dilated conv, d 64', session_meanpool_d64: 'Mean pooling, d 64'
+};
+const isCtrl = v => v.startsWith('window');
+const UNIT = { session: 'session', cell: 'cell_day_mean' };
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const ns = 'http://www.w3.org/2000/svg';
+const el = (t, a = {}, p) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+const f3 = x => x == null ? '–' : x.toFixed(3);
+const get = (v, s, u, sc) => D.metrics.find(m => m.v === v && m.s === s && m.u === u && m.sc === sc);
+const seedsOf = (v, u, sc, key = 'auroc') => [0, 1, 2].map(s => get(v, s, u, sc)?.[key]).filter(x => x != null);
+
+// tooltip helper, positioned inside a figure
+function tipFor(fig) {
+  const t = document.createElement('div'); t.className = 'tip'; t.hidden = true; fig.appendChild(t);
+  return {
+    show(html, ev) { t.innerHTML = html; t.hidden = false; const r = fig.getBoundingClientRect();
+      let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 14;
+      const w = t.offsetWidth, h = t.offsetHeight;
+      if (x + w > r.width - 6) x = ev.clientX - r.left - w - 14;
+      if (y + h > r.height - 6) y = ev.clientY - r.top - h - 14;
+      t.style.left = Math.max(6, x) + 'px'; t.style.top = Math.max(6, y) + 'px'; },
+    hide() { t.hidden = true; }
+  };
+}
+
+// ---------- dot plot ----------
+let dotUnit = 'session';
+const dotTip = tipFor(document.getElementById('figDots'));
+function drawDots() {
+  const box = document.getElementById('dots'); box.innerHTML = '';
+  const W = Math.max(300, box.clientWidth), narrow = W < 560;
+  const u = UNIT[dotUnit];
+  const rows = D.variants.map(v => { const s = seedsOf(v, u, 'pooled'); return { v, s, m: mean(s) }; }).sort((a, b) => b.m - a.m);
+  const L = narrow ? 0 : 196, R = 52, rowH = narrow ? 44 : 32, top = 6, H = top + rows.length * rowH + 26;
+  const x0 = 0.70, x1 = 0.95, X = x => L + (x - x0) / (x1 - x0) * (W - L - R);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'AUROC per model variant' }, box);
+  const ctl = rows.find(r => r.v === 'window_avg');
+  el('rect', { x: X(Math.min(...ctl.s)), y: top, width: Math.max(2, X(Math.max(...ctl.s)) - X(Math.min(...ctl.s))), height: rows.length * rowH, fill: css('--ctrl'), opacity: .14 }, svg);
+  for (let t = 0.70; t <= 0.9501; t += 0.05) {
+    el('line', { x1: X(t), x2: X(t), y1: top, y2: top + rows.length * rowH, stroke: css('--grid'), 'stroke-width': 1 }, svg);
+    el('text', { x: X(t), y: H - 6, 'text-anchor': 'middle', class: 'tick' }, svg).textContent = t.toFixed(2);
+  }
+  rows.forEach((r, i) => {
+    const cy = top + i * rowH + (narrow ? 30 : rowH / 2), col = isCtrl(r.v) ? css('--ctrl') : css('--accent');
+    const lab = el('text', { x: narrow ? 0 : 0, y: narrow ? cy - 14 : cy + 4, 'font-size': 13, fill: css('--fg') }, svg);
+    lab.textContent = NAME[r.v];
+    el('line', { x1: X(Math.min(...r.s)), x2: X(Math.max(...r.s)), y1: cy, y2: cy, stroke: col, 'stroke-width': 2, 'stroke-linecap': 'round', opacity: .5 }, svg);
+    r.s.forEach(s => el('circle', { cx: X(s), cy, r: 3, fill: col, opacity: .75 }, svg));
+    el('circle', { cx: X(r.m), cy, r: 6, fill: col, stroke: css('--surface'), 'stroke-width': 2 }, svg);
+    el('text', { x: W - R + 8, y: cy + 4, class: 'tick', fill: css('--fg') }, svg).textContent = r.m.toFixed(3);
+    const hit = el('rect', { x: 0, y: top + i * rowH, width: W, height: rowH, fill: 'transparent' }, svg);
+    hit.addEventListener('pointermove', ev => dotTip.show(`<b>${NAME[r.v]}</b><br><span class="mono">${r.v}</span><br>mean ${r.m.toFixed(3)} · seeds ${r.s.map(f3).join(' / ')}`, ev));
+    hit.addEventListener('pointerleave', () => dotTip.hide());
+  });
+  document.getElementById('dotsTake').innerHTML = dotUnit === 'session'
+    ? 'Per session, the top four (transformer d 32, both window controls, mean pooling) lie within <b>0.009</b> of each other, about the size of the seed spread. The larger transformers fall below the control.'
+    : 'Averaging a cell\'s 3 days lifts every model by about 0.01–0.05. The order changes, but the top models still sit within about <b>0.015</b> of each other (0.901–0.916).';
+}
+function seg(ids, cb) { ids.forEach(id => document.getElementById(id).addEventListener('click', () => {
+  ids.forEach(j => document.getElementById(j).setAttribute('aria-pressed', j === id)); cb(id.split('-')[1]); })); }
+seg(['u-session', 'u-cell'], k => { dotUnit = k; drawDots(); });
+
+// ---------- overfitting small multiples ----------
+const OF = ['session_attn_d32', 'session_attn_d64', 'session_attn_d128'];
+function drawOF() {
+  for (const [id, kind] of [['ofLoss', 'loss'], ['ofAuc', 'auc']]) {
+    const box = document.getElementById(id); box.innerHTML = '';
+    const W = Math.max(240, box.clientWidth), H = 190, L = 40, R = 10, T = 18, B = 26;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': kind === 'loss' ? 'Final training loss by embedding size' : 'Test AUROC by embedding size' }, box);
+    const [y0, y1, ticks] = kind === 'loss' ? [0, 0.4, [0, 0.1, 0.2, 0.3, 0.4]] : [0.7, 0.95, [0.7, 0.75, 0.8, 0.85, 0.9, 0.95]];
+    const Y = y => T + (1 - (y - y0) / (y1 - y0)) * (H - T - B), band = (W - L - R) / 3, Xc = i => L + band * (i + .5);
+    ticks.forEach(t => { el('line', { x1: L, x2: W - R, y1: Y(t), y2: Y(t), stroke: css('--grid') }, svg);
+      el('text', { x: L - 6, y: Y(t) + 4, 'text-anchor': 'end', class: 'tick' }, svg).textContent = kind === 'loss' ? t.toFixed(1) : t.toFixed(2); });
+    OF.forEach((v, i) => {
+      el('text', { x: Xc(i), y: H - 6, 'text-anchor': 'middle', class: 'tick' }, svg).textContent = 'd ' + v.split('_d')[1];
+      if (kind === 'loss') {
+        const m = mean(D.timing.filter(t => t.v === v).map(t => t.loss)), bw = Math.min(24, band * .4), y = Y(m), h = Y(0) - y;
+        el('path', { d: `M${Xc(i) - bw / 2},${Y(0)} V${y + 4} q0,-4 4,-4 H${Xc(i) + bw / 2 - 4} q4,0 4,4 V${Y(0)} Z`, fill: css('--accent') }, svg);
+        el('text', { x: Xc(i), y: y - 6, 'text-anchor': 'middle', class: 'tick', fill: css('--fg') }, svg).textContent = m.toFixed(2);
+      } else {
+        const s = seedsOf(v, 'session', 'pooled'), m = mean(s);
+        el('line', { x1: Xc(i), x2: Xc(i), y1: Y(Math.min(...s)), y2: Y(Math.max(...s)), stroke: css('--accent'), 'stroke-width': 2, opacity: .5 }, svg);
+        s.forEach(a => el('circle', { cx: Xc(i), cy: Y(a), r: 3, fill: css('--accent'), opacity: .75 }, svg));
+        el('circle', { cx: Xc(i), cy: Y(m), r: 6, fill: css('--accent'), stroke: css('--surface'), 'stroke-width': 2 }, svg);
+        el('text', { x: Xc(i) + 12, y: Y(m) + 4, class: 'tick', fill: css('--fg') }, svg).textContent = m.toFixed(3);
+      }
+    });
+  }
+}
+
+// ---------- heatmap ----------
+let hmUnit = 'session';
+const hmTip = tipFor(document.getElementById('figHm'));
+const COUNTS = { '5882': '13 / 16', '5950': '18 / 25', '5952': '6 / 19', '5954': '13 / 7', '6878': '20 / 42' };
+function drawHM() {
+  const t = document.getElementById('hm'), u = UNIT[hmUnit], cols = [...D.mice, 'pooled'];
+  let h = '<thead><tr><th>Model</th>' + D.mice.map(m => `<th>${m}<br><span style="font-weight:400">${COUNTS[m]}</span></th>`).join('') + '<th>Pooled<br><span style="font-weight:400">70 / 109</span></th></tr></thead><tbody>';
+  for (const v of D.variants) {
+    h += `<tr><td><span class="vname">${NAME[v]}<small>${v}</small></span></td>`;
+    for (const c of cols) {
+      const s = seedsOf(v, u, c), m = mean(s), k = Math.max(0, Math.min(1, (m - 0.70) / 0.30)), pct = Math.round(k * 100);
+      h += `<td class="hm" data-v="${v}" data-c="${c}" style="background:color-mix(in oklab, var(--seq-hi) ${pct}%, var(--seq-lo));color:var(${k > .5 ? '--on-hi' : '--on-lo'})">${m.toFixed(3)}</td>`;
+    }
+    h += '</tr>';
+  }
+  t.innerHTML = h + '</tbody>';
+  t.querySelectorAll('td.hm').forEach(td => {
+    td.addEventListener('pointermove', ev => { const s = seedsOf(td.dataset.v, u, td.dataset.c);
+      hmTip.show(`<b>${NAME[td.dataset.v]}</b> · ${td.dataset.c === 'pooled' ? 'pooled' : 'mouse ' + td.dataset.c}<br>seeds ${s.map(f3).join(' / ')}`, ev); });
+    td.addEventListener('pointerleave', () => hmTip.hide());
+  });
+}
+seg(['h-session', 'h-cell'], k => { hmUnit = k; drawHM(); });
+seg(['z-fit', 'z-full'], k => document.getElementById('archImgBox').classList.toggle('full', k === 'full'));
+seg(['se-fit', 'se-full'], k => document.getElementById('seBox').classList.toggle('full', k === 'full'));
+document.querySelectorAll('[data-zoom]').forEach(g => g.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.getElementById(g.dataset.zoom).classList.toggle('full', b.dataset.k === 'full');
+})));
+
+// ---------- embedding explorer ----------
+const EV = D.variants.filter(v => !isCtrl(v));
+const selV = document.getElementById('selV'), selM = document.getElementById('selM'), selS = document.getElementById('selS'), chk = document.getElementById('chkLink');
+EV.forEach(v => selV.add(new Option(NAME[v], v)));
+D.mice.forEach(m => selM.add(new Option(m, m)));
+selV.value = 'session_attn_d32'; selM.value = '6878';
+let colorBy = 'type';
+seg(['c-type', 'c-day'], k => { colorBy = k; drawScatter(); });
+[selV, selM, selS, chk].forEach(e => e.addEventListener('change', drawScatter));
+const embTip = tipFor(document.getElementById('figEmb'));
+function drawScatter() {
+  const key = `${selV.value}|${selS.value}|${selM.value}`, E = D.emb[key];
+  const box = document.getElementById('scatter'); box.innerHTML = '';
+  const W = Math.min(560, Math.max(280, box.clientWidth)), H = W, P = 22;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Session embeddings, first two principal components', style: `max-width:${W}px` }, box);
+  const X = x => P + (x + 1) / 2 * (W - 2 * P), Y = y => H - P - (y + 1) / 2 * (H - 2 * P);
+  el('rect', { x: P, y: P, width: W - 2 * P, height: H - 2 * P, fill: 'none', stroke: css('--grid') }, svg);
+  el('line', { x1: X(0), x2: X(0), y1: P, y2: H - P, stroke: css('--grid') }, svg);
+  el('line', { x1: P, x2: W - P, y1: Y(0), y2: Y(0), stroke: css('--grid') }, svg);
+  el('text', { x: W - P, y: H - 6, 'text-anchor': 'end', class: 'tick' }, svg).textContent = `PC1 · ${(E.ev[0] * 100).toFixed(0)}% var →`;
+  const yl = el('text', { x: 12, y: P, 'text-anchor': 'end', class: 'tick', transform: `rotate(-90 12 ${P})` }, svg); yl.textContent = `PC2 · ${(E.ev[1] * 100).toFixed(0)}% var →`;
+  const colType = [css('--pv'), css('--sst')], colDay = [css('--pv'), css('--sst'), css('--day3')];
+  const days = [...new Set(E.pts.map(p => p[5]))].sort((a, b) => a - b);
+  if (chk.checked) {
+    const byCell = {}; E.pts.forEach(p => (byCell[p[3]] ||= []).push(p));
+    Object.values(byCell).forEach(ps => { ps.sort((a, b) => a[5] - b[5]);
+      el('polyline', { points: ps.map(p => `${X(p[0])},${Y(p[1])}`).join(' '), fill: 'none', stroke: css('--link'), 'stroke-width': 1 }, svg); });
+  }
+  const g = el('g', {}, svg);
+  E.pts.forEach(p => {
+    const c = colorBy === 'type' ? colType[p[2]] : colDay[days.indexOf(p[5])];
+    const pt = el('circle', { cx: X(p[0]), cy: Y(p[1]), r: 4.5, fill: c, stroke: css('--surface'), 'stroke-width': 1.5, class: 'pt' }, g);
+    const hit = el('circle', { cx: X(p[0]), cy: Y(p[1]), r: 9, fill: 'transparent' }, svg);
+    hit.addEventListener('pointermove', ev => {
+      g.querySelectorAll('circle').forEach(q => q.style.opacity = .25);
+      E.pts.forEach((q, i) => { if (q[3] === p[3]) g.children[i].style.opacity = 1; });
+      embTip.show(`<b>${p[2] ? 'SST' : 'PV'}</b> · unit ${p[4]} · day ${p[5]}<br>logit ${p[6] > 0 ? '+' : ''}${p[6].toFixed(2)} → called ${p[6] > 0 ? 'SST' : 'PV'}<br><span class="mono">its other days are highlighted</span>`, ev); });
+    hit.addEventListener('pointerleave', () => { g.querySelectorAll('circle').forEach(q => q.style.opacity = 1); embTip.hide(); });
+  });
+  const lg = document.getElementById('embLegend');
+  lg.innerHTML = colorBy === 'type'
+    ? `<span><i class="sw" style="background:var(--pv)"></i>PV</span><span><i class="sw" style="background:var(--sst)"></i>SST</span>`
+    : days.map((d, i) => `<span><i class="sw" style="background:var(${['--pv', '--sst', '--day3'][i]})"></i>Day ${d}</span>`).join('');
+  if (chk.checked) lg.innerHTML += `<span><i class="sw bar" style="background:var(--fg-3)"></i>same cell</span>`;
+  const st = D.embstats.find(s => s.v === selV.value && String(s.s) === selS.value && s.f === selM.value);
+  const nPV = E.pts.filter(p => !p[2]).length, nSST = E.pts.length - nPV;
+  const wrong = E.pts.filter(p => (p[6] > 0) !== !!p[2]).length;
+  document.getElementById('embStats').innerHTML = `
+    <div class="stat"><span class="num">${E.pts.length}</span><span class="lbl">sessions · ${nPV} PV, ${nSST} SST</span></div>
+    <div class="stat"><span class="num">${f3(st.purity)}</span><span class="lbl">type agreement of the 5 nearest sessions from other cells (random: ${f3(st.base)})</span></div>
+    <div class="stat"><span class="num">${(st.same_cell * 100).toFixed(0)}%</span><span class="lbl">sessions whose nearest neighbor is another day of the same cell</span></div>
+    <div class="stat"><span class="num">${wrong}</span><span class="lbl">sessions on the wrong side of the logit threshold</span></div>
+    <div class="stat"><span class="num">${f3(get(selV.value, +selS.value, 'session', selM.value).auroc)}</span><span class="lbl">per-session AUROC of this run</span></div>`;
+}
+
+// ---------- neighbor table ----------
+(function () {
+  const rows = EV.map(v => { const s = D.embstats.filter(e => e.v === v);
+    return { v, pur: mean(s.map(e => e.purity)), base: mean(s.map(e => e.base)), same: mean(s.map(e => e.same_cell)), auc: mean(seedsOf(v, 'session', 'pooled')) }; });
+  document.getElementById('nbr').innerHTML = '<thead><tr><th>Model</th><th>5-NN type agreement</th><th>Random</th><th>Nearest = same cell, other day</th><th>Per-session AUROC</th></tr></thead><tbody>' +
+    rows.map(r => `<tr><td><span class="vname">${NAME[r.v]}<small>${r.v}</small></span></td><td>${f3(r.pur)}</td><td>${f3(r.base)}</td><td>${(r.same * 100).toFixed(1)}%</td><td>${f3(r.auc)}</td></tr>`).join('') + '</tbody>';
+})();
+
+// ---------- compute table ----------
+(function () {
+  const rows = D.variants.map(v => { const t = D.timing.filter(x => x.v === v);
+    return [NAME[v], v, t[0].p, mean(t.map(x => x.sec)), mean(t.map(x => x.gib)), mean(t.map(x => x.loss))]; });
+  document.getElementById('comp').innerHTML = '<thead><tr><th>Model</th><th>Parameters</th><th>Seconds per fold</th><th>Peak GPU GiB</th><th>Final training loss</th></tr></thead><tbody>' +
+    rows.map(r => `<tr><td><span class="vname">${r[0]}<small>${r[1]}</small></span></td><td>${r[2].toLocaleString('en-US')}</td><td>${r[3].toFixed(0)}</td><td>${r[4].toFixed(1)}</td><td>${r[5].toFixed(2)}</td></tr>`).join('') + '</tbody>';
+})();
+
+function drawAll() { drawDots(); drawOF(); drawHM(); drawScatter(); }
+drawAll();
+let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { drawDots(); drawOF(); drawScatter(); }, 120); }).observe(document.querySelector('.wrap'));
+const mq = matchMedia('(prefers-color-scheme: dark)'); mq.addEventListener?.('change', drawAll);
+new MutationObserver(drawAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+</script>

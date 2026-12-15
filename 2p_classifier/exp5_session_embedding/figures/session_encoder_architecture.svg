@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1015" viewBox="0 0 1700 1015">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#82b366"/></marker></defs>
+<rect width="1700" height="1015" fill="#ffffff"/>
+<text x="20" y="32" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#222"><tspan font-weight="bold">Experiment 5 SessionEncoder (transformer, d = 32): PV vs SST from one cell's whole recording day</tspan><tspan font-size="14.5">  · 282,818 parameters · per-session LOMO AUROC 0.897 (window average 0.888)</tspan></text>
+<rect x="20" y="125" width="155" height="90" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="97.5" y="144.125" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Input: one recording day</text>
+<text x="97.5" y="159.075" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">4 × T</text>
+<text x="97.5" y="174.025" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">spks · dff · neu</text>
+<text x="97.5" y="188.975" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">+ run-start marker</text>
+<text x="97.5" y="203.925" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">T = 12,150–47,153</text>
+<rect x="195" y="100" width="625" height="140" rx="8" fill="none" stroke="#999" stroke-dasharray="5 4"/>
+<text x="203" y="116" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#666" font-weight="normal">CNN stem: 3 Inception modules + 1 residual shortcut, at the full frame rate</text>
+<rect x="215" y="125" width="155" height="90" rx="8" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+<text x="292.5" y="150.79999999999998" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">Inception module 1</text>
+<text x="292.5" y="166.39999999999998" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">4 → 128</text>
+<text x="292.5" y="182.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#777" font-weight="normal">69,120 params</text>
+<text x="292.5" y="197.6" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#777" font-weight="normal">GroupNorm</text>
+<rect x="395" y="125" width="155" height="90" rx="8" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+<text x="472.5" y="150.79999999999998" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">Inception module 2</text>
+<text x="472.5" y="166.39999999999998" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">128 → 128</text>
+<text x="472.5" y="182.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#777" font-weight="normal">77,056 params</text>
+<text x="472.5" y="197.6" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#777" font-weight="normal">GroupNorm</text>
+<rect x="575" y="125" width="155" height="90" rx="8" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+<text x="652.5" y="150.79999999999998" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">Inception module 3</text>
+<text x="652.5" y="166.39999999999998" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">128 → 128</text>
+<text x="652.5" y="182.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#777" font-weight="normal">77,056 params</text>
+<text x="652.5" y="197.6" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#777" font-weight="normal">GroupNorm</text>
+<circle cx="775" cy="170" r="25" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="775" y="167.5" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">+</text>
+<text x="775" y="180.5" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">ReLU</text>
+<path d="M97,125 L97,82 L775,82" fill="none" stroke="#82b366" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M775,82 L775,144" fill="none" stroke="#82b366" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#ahg)"/>
+<text x="436" y="76" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#4f7f3a" font-weight="normal">shortcut: 1×1 conv + GroupNorm (4 → 128), 768 params</text>
+<path d="M175,170 L215,170" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M370,170 L395,170" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M550,170 L575,170" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M730,170 L749,170" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="840" y="100" width="400" height="140" rx="8" fill="none" stroke="#999" stroke-dasharray="5 4"/>
+<text x="848" y="116" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#666" font-weight="normal">Learned ×16 downsampling: two strided convolutions</text>
+<rect x="855" y="125" width="180" height="90" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+<text x="945.0" y="151.6" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Conv1d, kernel 8, stride 4</text>
+<text x="945.0" y="166.54999999999998" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">128 → 32</text>
+<text x="945.0" y="181.5" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">GroupNorm + ReLU</text>
+<text x="945.0" y="196.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">32,864 params · T → T/4</text>
+<rect x="1045" y="125" width="180" height="90" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+<text x="1135.0" y="151.6" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Conv1d, kernel 8, stride 4</text>
+<text x="1135.0" y="166.54999999999998" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">32 → 32</text>
+<text x="1135.0" y="181.5" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">GroupNorm + ReLU</text>
+<text x="1135.0" y="196.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">8,288 params · T/4 → T/16</text>
+<path d="M800,170 L855,170" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<text x="827" y="160" font-family="Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#555" font-weight="normal">128 × T</text>
+<path d="M1035,170 L1045,170" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="1275" y="125" width="205" height="90" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="1377.5" y="151.6" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">CNN output: d × L</text>
+<text x="1377.5" y="166.54999999999998" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">L = T/16 = 759–2,947</text>
+<text x="1377.5" y="181.5" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">one token per 16 frames (1.03 s)</text>
+<text x="1377.5" y="196.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">each token sees 150 frames (9.7 s)</text>
+<path d="M1225,170 L1275,170" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<text x="20" y="262" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#555" font-weight="normal">Every Inception module keeps the length ('same' padding): 128 channels × T frames. GroupNorm normalizes each session on its own, so sessions of any length pass through the CNN one at a time, without padding.</text>
+<path d="M1377,215 L1377,300 L97,300" fill="none" stroke="#333" stroke-width="1.3"/>
+<path d="M97,300 L97,345" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<text x="737" y="292" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#333" font-weight="normal" font-style="italic">Hand-off from CNN to transformer: transpose (d, L) → (L, d) · pad the batch's 16 sessions to the longest L and build a padding mask · add fixed sinusoidal positions</text>
+<rect x="20" y="345" width="175" height="88" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="107.5" y="370.59999999999997" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Tokens + positions</text>
+<text x="107.5" y="385.54999999999995" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">L × d</text>
+<text x="107.5" y="400.49999999999994" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">sinusoidal positions (fixed)</text>
+<text x="107.5" y="415.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">padding mask</text>
+<rect x="215" y="315" width="440" height="135" rx="8" fill="none" stroke="#999" stroke-dasharray="5 4"/>
+<text x="223" y="331" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#666" font-weight="normal">Context over the whole day: transformer encoder, 2 layers</text>
+<rect x="235" y="345" width="190" height="88" rx="8" fill="#b1ddf0" stroke="#10739e" stroke-width="1.2"/>
+<text x="330.0" y="363.125" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Transformer layer 1</text>
+<text x="330.0" y="378.075" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">self-attention (4 heads)</text>
+<text x="330.0" y="393.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">+ feed-forward</text>
+<text x="330.0" y="407.975" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">pre-norm, 2 residual adds</text>
+<text x="330.0" y="422.925" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">8,544 params</text>
+<rect x="445" y="345" width="190" height="88" rx="8" fill="#b1ddf0" stroke="#10739e" stroke-width="1.2"/>
+<text x="540.0" y="363.125" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Transformer layer 2</text>
+<text x="540.0" y="378.075" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">self-attention (4 heads)</text>
+<text x="540.0" y="393.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">+ feed-forward</text>
+<text x="540.0" y="407.975" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">pre-norm, 2 residual adds</text>
+<text x="540.0" y="422.925" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">8,544 params</text>
+<rect x="690" y="345" width="185" height="88" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="782.5" y="370.59999999999997" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Attention pooling</text>
+<text x="782.5" y="385.54999999999995" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">one weight per token,</text>
+<text x="782.5" y="400.49999999999994" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">softmax over the day</text>
+<text x="782.5" y="415.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">545 params</text>
+<rect x="905" y="345" width="150" height="88" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="980.0" y="370.59999999999997" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Day embedding</text>
+<text x="980.0" y="385.54999999999995" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">d = 32</text>
+<text x="980.0" y="400.49999999999994" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">saved; shown in the</text>
+<text x="980.0" y="415.45" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">embedding explorer</text>
+<rect x="1085" y="345" width="165" height="88" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="1167.5" y="378.075" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Head</text>
+<text x="1167.5" y="393.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">dropout 0.2, linear 32 → 1</text>
+<text x="1167.5" y="407.97499999999997" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">33 params</text>
+<rect x="1280" y="345" width="140" height="88" rx="8" fill="#f8cecc" stroke="#b85450" stroke-width="1.2"/>
+<text x="1350.0" y="378.075" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Day logit</text>
+<text x="1350.0" y="393.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">&gt; 0 → SST</text>
+<text x="1350.0" y="407.97499999999997" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">one per day</text>
+<rect x="1450" y="345" width="230" height="88" rx="8" fill="#f8cecc" stroke="#b85450" stroke-width="1.2"/>
+<text x="1565.0" y="378.075" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Cell score</text>
+<text x="1565.0" y="393.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">mean of the cell's 3 day logits</text>
+<text x="1565.0" y="407.97499999999997" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">(per-cell metric)</text>
+<path d="M195,389 L235,389" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M425,389 L445,389" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M635,389 L690,389" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M875,389 L905,389" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M1055,389 L1085,389" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M1250,389 L1280,389" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M1420,389 L1450,389" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<text x="20" y="478" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#333" font-weight="normal">Receptive field: one stem output frame sees 115 frames (7.4 s) · one token sees 150 frames (9.7 s) · after the transformer, every token can draw on the whole day (0.6–8.7 million token pairs per head and layer).</text>
+<rect x="20" y="500" width="600" height="500" rx="10" fill="#fafafa" stroke="#bbbbbb"/>
+<text x="34" y="524" font-family="Helvetica, Arial, sans-serif" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold">Inside one Inception module (all 3 identical apart from the input width Cin)</text>
+<rect x="40" y="735" width="125" height="62" rx="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+<text x="102.5" y="755.0749999999999" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Module input</text>
+<text x="102.5" y="770.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">Cin × T</text>
+<text x="102.5" y="784.9749999999999" font-family="Helvetica, Arial, sans-serif" font-size="11.0" text-anchor="middle" fill="#777" font-weight="normal">Cin = 4 or 128</text>
+<rect x="205" y="617" width="130" height="50" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+<text x="270.0" y="638.55" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Bottleneck</text>
+<text x="270.0" y="653.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">1×1 conv, Cin → 32</text>
+<rect x="365" y="560" width="130" height="44" rx="8" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+<text x="430.0" y="578.7" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">Conv1d, k = 39 (2.5 s)</text>
+<text x="430.0" y="593.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">32 → 32</text>
+<rect x="365" y="620" width="130" height="44" rx="8" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+<text x="430.0" y="638.7" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">Conv1d, k = 19 (1.2 s)</text>
+<text x="430.0" y="653.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">32 → 32</text>
+<rect x="365" y="680" width="130" height="44" rx="8" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+<text x="430.0" y="698.7" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">Conv1d, k = 9 (0.6 s)</text>
+<text x="430.0" y="713.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">32 → 32</text>
+<rect x="205" y="840" width="130" height="44" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+<text x="270.0" y="858.55" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">MaxPool</text>
+<text x="270.0" y="873.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">k = 3, stride 1</text>
+<rect x="365" y="840" width="130" height="44" rx="8" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.2"/>
+<text x="430.0" y="858.7" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">1×1 conv</text>
+<text x="430.0" y="873.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">Cin → 32</text>
+<rect x="520" y="640" width="85" height="76" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="562.5" y="667.0749999999999" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Concat</text>
+<text x="562.5" y="682.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">4 × 32</text>
+<text x="562.5" y="696.9749999999999" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">= 128</text>
+<rect x="520" y="770" width="85" height="70" rx="8" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="562.5" y="794.5500000000001" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">GroupNorm</text>
+<text x="562.5" y="808.85" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">8 groups</text>
+<text x="562.5" y="823.1500000000001" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">+ ReLU</text>
+<path d="M165,766 L185,766 L185,642" fill="none" stroke="#333" stroke-width="1.3"/>
+<path d="M185,642 L205,642" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M185,766 L185,862" fill="none" stroke="#333" stroke-width="1.3"/>
+<path d="M185,862 L205,862" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M335,642 L350,642 L350,582" fill="none" stroke="#333" stroke-width="1.3"/>
+<path d="M350,642 L350,702" fill="none" stroke="#333" stroke-width="1.3"/>
+<path d="M350,582 L365,582" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M350,642 L365,642" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M350,702 L365,702" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M335,862 L365,862" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M495,582 L507,582 L507,862 L495,862" fill="none" stroke="#333" stroke-width="1.3"/>
+<path d="M495,642 L507,642" fill="none" stroke="#333" stroke-width="1.3"/>
+<path d="M495,702 L507,702" fill="none" stroke="#333" stroke-width="1.3"/>
+<path d="M507,678 L520,678" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M562,716 L562,770" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<text x="562" y="860" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">→ 128 × T</text>
+<text x="40" y="930" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#555" font-weight="normal">All convolutions 'same' padding, no bias. Kernel lengths in seconds at 15.49 Hz: slow, medium and</text>
+<text x="40" y="946" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#555" font-weight="normal">fast structure; the max-pool branch passes the strongest local value. Same module as exp3, but with</text>
+<text x="40" y="962" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#555" font-weight="normal">GroupNorm instead of BatchNorm. Module 1: 69,120 params; modules 2 and 3: 77,056 each.</text>
+<rect x="640" y="500" width="540" height="500" rx="10" fill="#fafafa" stroke="#bbbbbb"/>
+<text x="654" y="524" font-family="Helvetica, Arial, sans-serif" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold">Inside one transformer layer (pre-norm; layers 1 and 2 identical)</text>
+<rect x="700.0" y="540" width="200" height="34" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="800.0" y="561.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Tokens in · L × 32</text>
+<rect x="700.0" y="590" width="200" height="28" rx="8" fill="#b1ddf0" stroke="#10739e" stroke-width="1.2"/>
+<text x="800.0" y="608.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">LayerNorm</text>
+<rect x="700.0" y="632" width="200" height="62" rx="8" fill="#b1ddf0" stroke="#10739e" stroke-width="1.2"/>
+<text x="800.0" y="646.1999999999999" font-family="Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#222" font-weight="bold">Multi-head self-attention</text>
+<text x="800.0" y="659.8499999999999" font-family="Helvetica, Arial, sans-serif" font-size="10.0" text-anchor="middle" fill="#777" font-weight="normal">4 heads × 8 dims</text>
+<text x="800.0" y="673.4999999999999" font-family="Helvetica, Arial, sans-serif" font-size="10.0" text-anchor="middle" fill="#777" font-weight="normal">Q, K, V from every token</text>
+<text x="800.0" y="687.15" font-family="Helvetica, Arial, sans-serif" font-size="10.0" text-anchor="middle" fill="#777" font-weight="normal">padded tokens masked</text>
+<rect x="700.0" y="708" width="200" height="26" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="800.0" y="724.85" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">Dropout 0.1</text>
+<circle cx="800" cy="760" r="14" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="800" y="764.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">+</text>
+<rect x="700.0" y="790" width="200" height="28" rx="8" fill="#b1ddf0" stroke="#10739e" stroke-width="1.2"/>
+<text x="800.0" y="808.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">LayerNorm</text>
+<rect x="700.0" y="832" width="200" height="56" rx="8" fill="#b1ddf0" stroke="#10739e" stroke-width="1.2"/>
+<text x="800.0" y="849.5500000000001" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">Feed-forward, each token alone</text>
+<text x="800.0" y="863.85" font-family="Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#777" font-weight="normal">linear 32 → 64 · ReLU · dropout</text>
+<text x="800.0" y="878.1500000000001" font-family="Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#777" font-weight="normal">linear 64 → 32</text>
+<rect x="700.0" y="902" width="200" height="26" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="800.0" y="918.85" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">Dropout 0.1</text>
+<circle cx="800" cy="950" r="14" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2"/>
+<text x="800" y="954.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">+</text>
+<path d="M800,574 L800,590" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M800,618 L800,632" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M800,694 L800,708" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M800,734 L800,746" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M800,818 L800,832" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M800,888 L800,902" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M800,928 L800,936" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M800,774 L800,790" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M700.0,557 L675,557 L675,760" fill="none" stroke="#82b366" stroke-width="1.3"/>
+<path d="M675,760 L786,760" fill="none" stroke="#82b366" stroke-width="1.3" marker-end="url(#ahg)"/>
+<path d="M800,782 L675,782 L675,950" fill="none" stroke="#82b366" stroke-width="1.3"/>
+<path d="M675,950 L786,950" fill="none" stroke="#82b366" stroke-width="1.3" marker-end="url(#ahg)"/>
+<text x="818" y="954" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="start" fill="#222" font-weight="normal">→ L × 32</text>
+<text x="925" y="560" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">Self-attention is the only place where</text>
+<text x="925" y="577" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">different moments of the day interact:</text>
+<text x="925" y="594" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">every token is compared with every other</text>
+<text x="925" y="611" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">token of the same day. Padded positions</text>
+<text x="925" y="628" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">of shorter sessions are masked out.</text>
+<text x="925" y="645" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal"></text>
+<text x="925" y="662" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">The feed-forward block works on each</text>
+<text x="925" y="679" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">token separately.</text>
+<text x="925" y="696" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal"></text>
+<text x="925" y="713" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">Parameters per layer (d = 32):</text>
+<text x="925" y="730" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">attention 4,224 · feed-forward 4,192</text>
+<text x="925" y="747" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">· 2 LayerNorms 128 = 8,544</text>
+<text x="925" y="764" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">(d = 64: 33,472; d = 128: 132,480)</text>
+<text x="925" y="781" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal"></text>
+<text x="925" y="798" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">Green: residual connections.</text>
+<text x="925" y="815" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">No final LayerNorm after layer 2.</text>
+<rect x="1200" y="500" width="480" height="235" rx="10" fill="#fafafa" stroke="#bbbbbb"/>
+<text x="1214" y="524" font-family="Helvetica, Arial, sans-serif" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold">Attention pooling and head</text>
+<rect x="1215" y="540" width="80" height="54" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.2"/>
+<text x="1255.0" y="563.55" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">H</text>
+<text x="1255.0" y="578.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="normal">L × 32</text>
+<rect x="1315" y="540" width="175" height="54" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="1402.5" y="556.5500000000001" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">Token score</text>
+<text x="1402.5" y="570.85" font-family="Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#777" font-weight="normal">linear 32 → 16 · tanh</text>
+<text x="1402.5" y="585.1500000000001" font-family="Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#777" font-weight="normal">linear 16 → 1</text>
+<rect x="1510" y="540" width="155" height="54" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="1587.5" y="556.5500000000001" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">Mask padding (−∞),</text>
+<text x="1587.5" y="570.85" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">softmax over L</text>
+<text x="1587.5" y="585.1500000000001" font-family="Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#777" font-weight="normal">→ weights w (L)</text>
+<rect x="1215" y="630" width="175" height="54" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="1302.5" y="646.5500000000001" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">Weighted sum</text>
+<text x="1302.5" y="660.85" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">e = Σ w_l · h_l</text>
+<text x="1302.5" y="675.1500000000001" font-family="Helvetica, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#777" font-weight="normal">→ day embedding (32)</text>
+<rect x="1410" y="630" width="120" height="54" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2"/>
+<text x="1470.0" y="653.7" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">Dropout 0.2</text>
+<text x="1470.0" y="668.0" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#222" font-weight="normal">linear 32 → 1</text>
+<rect x="1550" y="630" width="115" height="54" rx="8" fill="#f8cecc" stroke="#b85450" stroke-width="1.2"/>
+<text x="1607.5" y="661.025" font-family="Helvetica, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#222" font-weight="bold">Day logit</text>
+<path d="M1295,567 L1315,567" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M1490,567 L1510,567" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M1587,594 L1587,612 L1350,612" fill="none" stroke="#333" stroke-width="1.3"/>
+<path d="M1350,612 L1350,630" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M1255,594 L1255,630" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M1390,657 L1410,657" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<path d="M1530,657 L1550,657" fill="none" stroke="#333" stroke-width="1.3" marker-end="url(#ah)"/>
+<text x="1215" y="712" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#555" font-weight="normal">Score network 545 params, head 33. Mean-pooling variant: w = 1/L for every token.</text>
+<rect x="1200" y="750" width="480" height="250" rx="10" fill="#fafafa" stroke="#bbbbbb"/>
+<text x="1214" y="774" font-family="Helvetica, Arial, sans-serif" font-size="12.5" text-anchor="start" fill="#222" font-weight="bold">Variants and training</text>
+<text x="1215" y="795" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">Transformer, d 32 / 64 / 128: 282,818 / 391,810 / 760,322 params</text>
+<text x="1215" y="812" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">Dilated convolutions instead of the transformer (d 64): 10 residual</text>
+<text x="1215" y="829" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">blocks, kernel 3, dilations 1–512, GroupNorm, ReLU, dropout 0.1;</text>
+<text x="1215" y="846" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">reach 2,047 tokens ≈ 34 min; 449,666 params</text>
+<text x="1215" y="863" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">No context layer, mean pooling (d 64): 322,753 params</text>
+<text x="1215" y="880" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">No-neu ablation: input 3 × T (spks, dff, marker)</text>
+<text x="1215" y="897" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal"></text>
+<text x="1215" y="914" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">Training: 600 steps of 16 sessions, balanced by type and mouse;</text>
+<text x="1215" y="931" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">AdamW, one-cycle lr 1e-3; leave one mouse out, seeds 0–2.</text>
+<text x="1215" y="948" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">Code: exp5_session_embedding/session_models.py</text>
+<text x="1215" y="965" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" fill="#333" font-weight="normal">Diagram: plots/exp5_architecture_diagram.py</text>
+</svg>
