@@ -224,9 +224,8 @@ For InceptionTime, **one L40S** is plenty (the current runs take about 5 min per
 #SBATCH --output=%x_%j.log
 
 cd ~/suite2p/2p_classifier
-source ~/miniconda3/etc/profile.d/conda.sh   # or the cluster's conda setup, see section 6
-conda activate gpu_env
-python exp4_SOM_transfer/run_exp4.py --exp4a
+export UV_CACHE_DIR=/work/classic/fr_mr926-mr926_workdir/.uv-cache   # see section 6
+uv run --locked python exp4_SOM_transfer/run_exp4.py --exp4a
 ```
 
 ```bash
@@ -250,11 +249,30 @@ salloc --partition=login --ntasks=4     # 15-minute quick test
 
 - Modules (https://wiki.bwhpc.de/e/Environment_Modules): `module avail`, `module spider <name>`,
   `module load <category/name/version>`, `module list`, `module purge`. Don't load modules in `.bashrc`.
-- Own Python environments with Conda: https://wiki.bwhpc.de/e/Conda (**not read for these notes**; check where it
-  recommends putting environments, e.g. the `conda` area that `nemoquota` lists, so they don't fill `$HOME`).
-- Recreate `gpu_env` on the cluster from an exported spec rather than copying it:
-  `conda env export -n gpu_env --no-builds > gpu_env.yml` on the workstation, then `conda env create -f gpu_env.yml`
-  there. Check that the PyTorch CUDA version supports the L40S / H200.
+- **Python environments are managed with uv (since Dec 2026)**, from files in git, so the local machine and NEMO
+  get the same packages:
+
+  | Project | Files | Python | Used by |
+  |---|---|---|---|
+  | main | `2p_classifier/pyproject.toml`, `uv.lock` | 3.11 | exp2-exp6, plots, preproc, utils (torch 2.7.1 cu128) |
+  | NuCLR | `2p_classifier/exp7_NuCLR/pyproject.toml`, `uv.lock` | 3.10 | exp7_NuCLR (torch 2.10 cu128, numpy 1.23.5) |
+
+  One-time setup on NEMO (uv downloads its own Python, so no module or conda is needed):
+
+  ```bash
+  WS=/work/classic/fr_mr926-mr926_workdir
+  python3 -m pip install --user uv            # or: curl -LsSf https://astral.sh/uv/install.sh | sh
+  # keep uv's cache and Python builds in the workspace, not $HOME (add to ~/.bashrc)
+  export UV_CACHE_DIR=$WS/.uv-cache UV_PYTHON_INSTALL_DIR=$WS/.uv-python
+  cd $WS/suite2p/2p_classifier && uv sync --locked                   # -> 2p_classifier/.venv
+  bash exp7_NuCLR/setup_nuclr.sh && (cd exp7_NuCLR && uv sync --locked)   # -> exp7_NuCLR/.venv
+  ```
+
+  In a job: `uv run --locked python <script>` from the project directory, or call `.venv/bin/python` directly.
+  After changing dependencies: `uv add <pkg>` (or edit `pyproject.toml`, then `uv lock`), and commit both files.
+  `.venv/` is git-ignored and is never copied between machines; only `pyproject.toml` + `uv.lock` travel.
+- The older conda envs (`gpu_env` locally, `$WS/envs/pvsst` on NEMO) produced the results up to exp6; the uv main
+  project pins the same versions (except the CUDA build: cu128 instead of cu118 locally).
 - Containers (Apptainer): https://wiki.bwhpc.de/e/Development/Containers. EasyBuild / Spack modules:
   https://wiki.bwhpc.de/e/NEMO2/Easybuild_Modules
 

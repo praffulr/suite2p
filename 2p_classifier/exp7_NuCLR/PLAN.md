@@ -3,8 +3,8 @@
 Plan only. Nothing here has been run yet.
 
 `nuclr/` is a clone of https://github.com/nerdslab/nuclr at commit `e46b341` (main, 2026). It is git-ignored in this
-repository (a nested repo); to restore it (and optionally build its venv), run `bash exp7_NuCLR/setup_nuclr.sh
-[venv_dir]` from `2p_classifier/`, which checks out `e46b3410ee019fd12a343868181c98fc8c32a578`.
+repository (a nested repo); to restore it, run `bash exp7_NuCLR/setup_nuclr.sh` from `2p_classifier/`, which checks
+out `e46b3410ee019fd12a343868181c98fc8c32a578`; the environment is `exp7_NuCLR/pyproject.toml` + `uv.lock`.
 Upstream code stays unmodified; our code (converter, wrapper model, configs, plots) goes next to it in `exp7_NuCLR/`.
 
 ## What the paper actually reports for calcium
@@ -50,7 +50,7 @@ project page links weights. So "the checkpoint" has to be trained by us (or requ
 
 | Step | What | Where | Output |
 |---|---|---|---|
-| 1.1 | Environment: a separate `uv` venv from `nuclr/requirements.txt` (Python 3.10, torch 2.10, torch_brain 0.2.1, numpy 1.23.5). Not `gpu_env` / `pvsst`, whose torch and numpy versions these pins would change. | NEMO | `$WS/envs/nuclr` |
+| 1.1 | Environment: the uv project in `exp7_NuCLR/` (`pyproject.toml` + `uv.lock`, from `nuclr/requirements.txt`: Python 3.10, torch 2.10 cu128, torch_brain 0.2.1, numpy 1.23.5), `uv sync --locked`. Separate from the main project, whose torch and numpy versions differ. | NEMO | `exp7_NuCLR/.venv` |
 | 1.2 | Download Bugeon (figshare 19448531, 0.95 GB), `neuron_metadata.zip` (20 MB), `splits.zip` (9 MB). Preprocess with `preprocess/bugeon/prepare_data.py` (17 h5 files). | NEMO | `$WS/nuclr/data/processed/bugeon_transcriptomic_2022/` |
 | 1.3 | Smoke test: `train.py --config-name train_ca data=bugeon_transductive debug=train` for a few hundred steps; measure s/step, and set `num_epochs` so the total is ~50k steps; project wall time before submitting (the exp6 budget lesson). | NEMO, 1 GPU, short job | timing |
 | 1.4 | Train the checkpoint used for everything else: transductive pretraining (all 17 recordings), seed 42, `wandb.mode=offline`, 1 GPU (4 GPUs if available, DDP is built in). Optional second run: inductive (SB028 held out). | NEMO sbatch | `ckpt/<run_id>/epoch_*.pt` |
@@ -134,6 +134,5 @@ L40S / H200, to be confirmed by the benchmark.
 ## Open decisions
 
 1. Checkpoint: train it ourselves on NEMO (assumed above), and / or email the authors for theirs.
-2. Separate venv `$WS/envs/nuclr` for the pinned requirements (assumed above; `setup_nuclr.sh` builds it).
-3. Population: all ROIs in `F.npy`, or only curated cells (`iscell.npy` flags only 0–59 ROIs per mouse, so where the
+2. Population: all ROIs in `F.npy`, or only curated cells (`iscell.npy` flags only 0–59 ROIs per mouse, so where the
    curation is stored needs to be confirmed).
