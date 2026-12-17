@@ -145,3 +145,6 @@ dmypy.json
 *.npy
 *.txt
 *.npz
+
+# NuCLR upstream clone (nested git repo; pinned commit recorded in exp7_NuCLR/PLAN.md)
+2p_classifier/exp7_NuCLR/nuclr/

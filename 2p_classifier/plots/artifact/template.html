@@ -182,7 +182,7 @@ details.code pre { margin: 0; padding: 12px; overflow-x: auto; max-height: 520px
     <span class="chip">SOM-Cre external test: 4 mice, 121 cells (2311 excluded)</span>
   </div>
   <nav class="toc" aria-label="Sections">
-    <a href="#overview">Performance overview</a><a href="#inputs">Input changes</a><a href="#pooling">Pooling methods</a><a href="#windows">Window logits</a><a href="#experiments">Experiments</a><a href="#mice">Mouse by mouse</a><a href="#other">Other validations</a><a href="#lessons">What holds</a><a href="#exp1">Experiment 1 in detail</a><a href="#exp5">Experiment 5 in detail</a><a href="#next">Proposed next</a>
+    <a href="#overview">Performance overview</a><a href="#inputs">Input changes</a><a href="#pooling">Pooling methods</a><a href="#windows">Window logits</a><a href="#experiments">Experiments</a><a href="#mice">Mouse by mouse</a><a href="#other">Other validations</a><a href="#lessons">What holds</a><a href="#exp1">Experiment 1 in detail</a><a href="#exp5">Experiment 5 in detail</a><a href="#exp6">Experiment 6 in detail</a><a href="#next">Proposed next</a>
   </nav>
 </header>
 
@@ -268,6 +268,12 @@ details.code pre { margin: 0; padding: 12px; overflow-x: auto; max-height: 520px
       <h3>Whole recording day in one pass</h3>
       <p><b>Result.</b> Without <span class="mono">pop</span>, a whole-day model matches window averaging (0.897 vs 0.888 per day; 0.915 vs 0.901 per cell) but doesn't beat it, and larger models overfit. The day embeddings group by cell type, not by individual cell. <a href="#exp5">Details below.</a></p>
     </article>
+    <article class="exp">
+      <div class="expn">Exp6 · one seed</div>
+      <h3>Whole day with a bidirectional LSTM</h3>
+      <p><b>Question.</b> Does a recurrent context layer, instead of exp5's transformer, change the whole-day result?</p>
+      <p><b>Result.</b> No: <b>0.881</b> per day and <b>0.908</b> per cell, inside the range of the exp5 models (0.866–0.897; 0.901–0.915), with a much lighter front end. Its day embeddings find the same cell on another day a little more often (15% vs 9% for the transformer). One seed, run on the CPU. <a href="#exp6">Details below.</a></p>
+    </article>
   </div>
 </section>
 
@@ -294,12 +300,12 @@ details.code pre { margin: 0; padding: 12px; overflow-x: auto; max-height: 520px
   <ol class="find">
     <li><b>How a cell follows the population is the strongest signal.</b> Removing it costs 0.07 pooled AUROC from the features and 0.04–0.05 from the CNNs; zeroing it in a trained CNN costs 0.24.</li>
     <li><b>Learned models beat hand-made features, but the architecture barely matters.</b> All trained CNNs land within 0.01 of each other (0.945–0.949). The gain is mostly in pooled AUROC: scores are on a more comparable scale across mice.</li>
-    <li><b>More temporal context doesn't help.</b> 4-s windows nearly match 16.5-s ones, and a whole day in one pass matches averaging windows. What separates PV from SST is visible within seconds.</li>
+    <li><b>More temporal context doesn't help.</b> 4-s windows nearly match 16.5-s ones, and a whole day in one pass matches averaging windows, whether the day is read by a transformer, dilated convolutions, an LSTM or no context layer at all. What separates PV from SST is visible within seconds.</li>
     <li><b>Pooling hardly matters.</b> Mean, median, trimmed, whole-run, learned mean and attention pooling all land within about 0.01; averaging a cell's 3 days helps a little.</li>
     <li><b>5882 is unsolved</b> (0.67–0.82), and PV is the weaker class (PV recall about 0.80 against SST 0.90–0.95).</li>
     <li><b>Transfer to another recording setup is the open problem.</b> The networks call most SOM-Cre cells PV; adding SOM-Cre mice to training fixes that only through a likely shortcut.</li>
     <li><b>Unsupervised embeddings follow the recording first.</b> MOMENT's clusters split by mouse (Exp1), and every learned embedding still lets the mouse be decoded. Any pretraining has to be designed against that.</li>
-    <li><b>Embeddings separate types, not individual cells.</b> In exp5, a day's 5 nearest days from other cells share its type 74–78% of the time (54% at random), but only 4–16% of days have another day of the same cell as nearest neighbour.</li>
+    <li><b>Embeddings separate types, not individual cells.</b> In exp5 and exp6, a day's 5 nearest days from other cells share its type 74–78% of the time (54% at random), but only 4–16% of days have another day of the same cell as nearest neighbour.</li>
   </ol>
 </section>
 
@@ -489,6 +495,57 @@ details.code pre { margin: 0; padding: 12px; overflow-x: auto; max-height: 520px
   <p class="note">Measured per fold on L40S and RTX PRO 6000 nodes, mean of 15 runs. The whole array took about 16 min once it was running.</p>
 </section>
 
+<section id="exp6" class="part">
+  <div class="eyebrow">Experiment 6 · one seed · CPU</div>
+  <h2 class="parttitle">Does a recurrent context layer change anything?</h2>
+  <p class="lede">Same data, folds, training and scoring as Experiment 5; only the model changes. A light convolutional front end turns each recording day into about one token per second, a bidirectional LSTM reads the tokens forwards and backwards, and attention pooling gives one 32-number vector per day, then one PV / SST logit.</p>
+  <div class="chips">
+    <span class="chip">20,082 parameters</span>
+    <span class="chip">seed 0 only</span>
+    <span class="chip">CPU, 5 folds in parallel, 3 h 12 min</span>
+    <span class="chip">local run, 2026-12-15</span>
+  </div>
+</section>
+
+<section aria-label="Answer">
+  <div class="verdict">
+    <div><span class="k">BiLSTM, d 32</span><span class="v">0.881</span><span class="s">per-session AUROC · 0.908 per cell · one seed</span></div>
+    <div><span class="k">Exp5 models, same protocol</span><span class="v">0.866–0.897</span><span class="s">per session · 0.901–0.915 per cell · 3 seeds each</span></div>
+    <div><span class="k">Same cell is the nearest day</span><span class="v">15%</span><span class="s">transformer d 32: 9% · mean pooling: 16%</span></div>
+  </div>
+  <p class="muted">The answer is no. The LSTM lands among the exp5 models; with one seed it can't be ranked within that range (exp5 seed SD 0.003–0.015).</p>
+</section>
+
+<section>
+  <h2>Architecture</h2>
+  <div class="fig">
+    <div class="figbar"><div><div class="figtitle">LSTM session encoder (d = 32)</div><div class="figsub">Parameter counts and the token receptive field are read from the model code.</div></div><div class="seg" role="group" aria-label="Diagram size" data-zoom="e6Box"><button data-k="fit" aria-pressed="true">Fit</button><button data-k="full" aria-pressed="false">Full size</button></div></div>
+    <div class="archscroll" id="e6Box" style="--fullw:1700px"><img class="archimg" src="__EXP6_SVG__" alt="Experiment 6 diagram. One recording day (4 channels: spks, dff, neu and a run-start marker; 12,150 to 47,153 frames) passes through three convolutions (kernel 9 at full frame rate, 4 to 16 channels; then two kernel-8 stride-4 convolutions to 32 channels), giving 759 to 2,947 tokens of 32 numbers, one per 1.03 s, each seeing 44 frames. A bidirectional LSTM with 16 units per direction (6,400 parameters) reads the tokens; attention pooling (545 parameters) gives a 32-dimensional day embedding; a dropout and linear head gives the day logit."></div>
+    <p class="src">Code: <span class="mono">exp6_lstm_session/lstm_models.py</span>, <span class="mono">run_lstm.py</span>. Diagram: <span class="mono">plots/exp6_lstm.py</span> → <span class="mono">exp6_lstm_session/figures/lstm_session_architecture.svg</span>.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Against the Experiment 5 models</h2>
+  <div class="fig">
+    <div class="archscroll"><img class="archimg" src="__EXP6_PNG__" alt="Dot plot of leave-one-mouse-out AUROC. Per session: BiLSTM 0.881 (one seed), window average 0.888, transformer d 32 0.897, mean pooling d 64 0.890, dilated convolutions d 64 0.866. Per cell: BiLSTM 0.908, window average 0.901, transformer 0.915, mean pooling 0.903, dilated convolutions 0.912."></div>
+    <div class="tablewrap">__EXP6_TABLE__</div>
+    <p class="note">Pooled leave-one-mouse-out AUROC; exp5 values are means over seeds 0–2. Mouse columns are per session. Embedding columns: share of a day's 5 nearest days from other cells that have its type (54% at random), and share of days whose nearest neighbour is another day of the same cell; the window average has no day embedding.</p>
+    <p class="src">Code: <span class="mono">plots/exp6_lstm.py</span> → <span class="mono">plots/data/exp6_comparison.csv</span>, <span class="mono">exp6_per_mouse.csv</span>, <span class="mono">exp6_neighbours.csv</span>, <span class="mono">plots/figures/exp6_lstm_vs_exp5.png</span>.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Findings</h2>
+  <ol class="find">
+    <li><b>On par with every exp5 model.</b> 0.881 per day and 0.908 per cell, inside the exp5 range. The context layer, transformer, dilated convolutions, LSTM or none, still doesn't matter for PV / SST.</li>
+    <li><b>A front end with 5% of the parameters does as well.</b> 13,104 parameters against 265,152 in exp5's Inception stem and downsampling, and each token sees 2.8 s instead of 9.7 s. The signal is local and simple enough for small filters.</li>
+    <li><b>Mouse by mouse it trades places with the others.</b> 6878: 0.917 (transformer 0.899, window average 0.853). 5952: 0.803 (window average 0.863). 5882 stays the hardest at 0.782.</li>
+    <li><b>Slightly better at recognizing a cell across days.</b> Nearest day = same cell for 15% of days, against 9% for the transformer d 32; mean pooling reaches 16%. Type agreement of the 5 nearest days: 77% (54% at random).</li>
+    <li><b>CPU cost is set by the longest day in the batch.</b> The LSTM steps through tokens one at a time, so folds that train on 5882's 41.5k-frame days took 190 min against 90 min for the fold that holds 5882 out. On a GPU this should take minutes per fold; seeds 1 and 2 belong on NEMO for a 3-seed comparison.</li>
+  </ol>
+</section>
+
 <section id="next" class="part">
   <div class="eyebrow">Proposed next · plan, nothing run</div>
   <h2 class="parttitle">Session embeddings learned without labels, across days</h2>
@@ -503,9 +560,9 @@ details.code pre { margin: 0; padding: 12px; overflow-x: auto; max-height: 520px
     <article class="exp">
       <div class="expn">RNNs and LSTMs</div>
       <h3>One embedding per session from a recurrent network</h3>
-      <p><b>So far.</b> No RNN or LSTM has been trained. Exp3 considered an LSTM over windows and set it aside, because longer context added little.</p>
+      <p><b>So far.</b> Exp6 trained a bidirectional LSTM as the context layer of a whole-day encoder (one seed): 0.881 per day, on par with the exp5 models. <a href="#exp6">Details above.</a></p>
       <p><b>How.</b> A recurrent net (LSTM, or the lighter GRU), run both forwards and backwards over the session, with its hidden states pooled into one vector. On raw frames it would step 12k–47k times per session, which is slow and loses gradient over that distance. On the exp5 tokens (about 1 per second, 759–2,947 per day) it is practical, as in CNN + LSTM hybrids for time series. So it slots in as a fourth context option of the exp5 encoder.</p>
-      <p><b>Expectation.</b> For PV / SST, little gain: transformer, dilated convolutions and plain mean pooling all reached about 0.89 per session. It is worth including as one context option in the pretraining, not as a separate experiment.</p>
+      <p><b>Outcome.</b> As expected, no gain for PV / SST: transformer, dilated convolutions, mean pooling and the LSTM all reach about 0.87–0.90 per session. It stays as one context option in the pretraining.</p>
     </article>
     <article class="exp">
       <div class="expn">Pretraining task</div>

@@ -13,6 +13,9 @@ The page is plots/artifact/template.html with these placeholders filled:
                    plots/window_logits.py
   __SE_SVG__    Experiment 5 SessionEncoder diagram <- exp5_session_embedding/figures/session_encoder_architecture.svg
                 (made by plots/exp5_architecture_diagram.py)
+  __EXP6_SVG__, __EXP6_PNG__, __EXP6_TABLE__   Experiment 6 (BiLSTM) diagram, comparison figure and table
+                <- exp6_lstm_session/figures/lstm_session_architecture.svg, plots/figures/exp6_lstm_vs_exp5.png,
+                   plots/data/exp6_{comparison,per_mouse,neighbours}.csv (made by plots/exp6_lstm.py)
 The narrative text is written in the template.
 
 Usage (from 2p_classifier/):
@@ -150,6 +153,30 @@ def kmeans_table() -> str:
     return "".join(h) + "</tbody></table>"
 
 
+def exp6_table() -> str:
+    """Exp6 BiLSTM against the exp5 models: AUROC per session / per cell, per held-out mouse, embedding statistics."""
+    c = pd.read_csv(DATA / "exp6_comparison.csv")
+    pm = pd.read_csv(DATA / "exp6_per_mouse.csv", index_col=0, dtype={"variant": str})
+    nb = pd.read_csv(DATA / "exp6_neighbours.csv").groupby("v")[["same_cell", "purity"]].mean()
+    mice = list(pm.columns)
+    h = ['<table class="ov plain" style="min-width:760px"><thead><tr><th>Model</th><th>Seeds</th><th>Per session</th>'
+         '<th>Per cell</th>' + "".join(f"<th>{m}</th>" for m in mice) +
+         '<th>5-NN same type</th><th>Nearest = same cell</th></tr></thead><tbody>']
+    for v in ["lstm_d32", "session_attn_d32", "session_meanpool_d64", "session_tcn_d64", "window_avg"]:
+        g = c[c.variant == v].set_index("unit")
+        name = g.name.iloc[0]
+        row = f'<tr><td class="txt{" app" if v == "lstm_d32" else ""}">{e(name)}</td>'
+        row += f'<td class="num">{int(g.seeds.iloc[0])}</td>'
+        row += f'<td class="num">{f3(g.loc["session", "auroc_pooled"])}</td><td class="num">{f3(g.loc["cell_day_mean", "auroc_pooled"])}</td>'
+        row += "".join(f'<td class="num">{f3(pm.loc[v, m])}</td>' for m in mice)
+        if v in nb.index:
+            row += f'<td class="num">{nb.loc[v, "purity"]:.0%}</td><td class="num">{nb.loc[v, "same_cell"]:.0%}</td>'
+        else:
+            row += '<td class="num">–</td><td class="num">–</td>'
+        h.append(row + "</tr>")
+    return "".join(h) + "</tbody></table>"
+
+
 def main() -> None:
     ov = pd.read_csv(DATA / "performance_overview.csv", dtype=str, keep_default_na=False)
     for c in ov.columns:
@@ -178,8 +205,11 @@ def main() -> None:
           .replace("__EXP1_IMG_ARC__", uri("plots/figures/exp1_arcface_hypersphere.jpg", "image/jpeg"))
           .replace("__EXP1_KMEANS__", kmeans_table())
           .replace("__SE_SVG__", "data:image/svg+xml;base64," + base64.b64encode(
-              (ROOT / "exp5_session_embedding/figures/session_encoder_architecture.svg").read_bytes()).decode()))
-    assert not any(k in t for k in ("__T_", "__DATA__", "__ARCHPNG__", "__WL_", "__SE_", "__EXP1_", "__PROP_"))
+              (ROOT / "exp5_session_embedding/figures/session_encoder_architecture.svg").read_bytes()).decode())
+          .replace("__EXP6_SVG__", uri("exp6_lstm_session/figures/lstm_session_architecture.svg", "image/svg+xml"))
+          .replace("__EXP6_PNG__", uri("plots/figures/exp6_lstm_vs_exp5.png", "image/png"))
+          .replace("__EXP6_TABLE__", exp6_table()))
+    assert not any(k in t for k in ("__T_", "__DATA__", "__ARCHPNG__", "__WL_", "__SE_", "__EXP1_", "__PROP_", "__EXP6_"))
     out = HERE / "2PClassifier_BartosLab.html"
     out.write_text(t)
     print(f"{out.relative_to(ROOT)}: {len(t) / 1e6:.2f} MB")
